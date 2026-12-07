@@ -159,7 +159,7 @@ function Find-MsysRoot {
         "D:\msys64"
     )
     foreach ($candidate in $candidates) {
-        if ($candidate -and (Test-Path (Join-Path $candidate "usr\bin\bash.exe"))) {
+        if ($candidate -and (Test-Path -LiteralPath $candidate) -and (Test-Path (Join-Path $candidate "usr\bin\bash.exe"))) {
             return $candidate.TrimEnd('\', '/')
         }
     }
