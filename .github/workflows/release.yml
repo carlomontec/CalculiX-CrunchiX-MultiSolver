@@ -1,0 +1,487 @@
+name: Release Prebuilt Binaries
+
+on:
+  push:
+    tags:
+      - 'v*-multisolver-*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional GitHub release tag (e.g. v2.24-multisolver-0.2). Leave empty to build and upload workflow artifacts only.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # 1. Windows x86_64 (MSYS2 UCRT64) - MUMPS + OpenBLAS + ARPACK
+  # ============================================================================
+  build-windows:
+    name: Build Windows (x86_64)
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 (UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-openblas
+            mingw-w64-ucrt-x86_64-arpack
+            mingw-w64-ucrt-x86_64-mumps
+            mingw-w64-ucrt-x86_64-metis
+            mingw-w64-ucrt-x86_64-scotch
+            mingw-w64-ucrt-x86_64-pkgconf
+
+      - name: Configure and build CalculiX
+        shell: msys2 {0}
+        run: |
+          cmake -B build_release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="/ucrt64" \
+            -DCCX_NATIVE=OFF \
+            -DCCX_BLAS=OPENBLAS \
+            -DCCX_USE_MUMPS=ON \
+            -DCCX_USE_PARDISO=OFF \
+            -DCCX_USE_SPOOLES=OFF \
+            -DCCX_USE_ACCELERATE=OFF \
+            -DCCX_USE_ARPACK=ON
+          cmake --build build_release -j
+
+      - name: Stage executable and UCRT64 runtime DLLs
+        shell: msys2 {0}
+        run: |
+          set -e
+          STAGE="dist/ccx-windows-x86_64"
+          mkdir -p "$STAGE"
+          cp build_release/CalculiX.exe "$STAGE/CalculiX.exe"
+          cp build_release/CalculiX.exe "$STAGE/ccx.exe"
+          cp build_release/ccx_solvers.txt "dist/ccx-windows-x86_64.solvers.txt"
+
+          declare -A seen
+          queue=("$STAGE/ccx.exe")
+          copied=0
+          while [ ${#queue[@]} -gt 0 ]; do
+            cur="${queue[0]}"
+            queue=("${queue[@]:1}")
+            while IFS= read -r dll; do
+              [ -n "$dll" ] || continue
+              if [ -z "${seen[$dll]+x}" ]; then
+                seen[$dll]=1
+                if [ -f "/ucrt64/bin/$dll" ]; then
+                  cp "/ucrt64/bin/$dll" "$STAGE/"
+                  queue+=("/ucrt64/bin/$dll")
+                  copied=$((copied + 1))
+                fi
+              fi
+            done < <(objdump -p "$cur" 2>/dev/null | sed -n 's/^[[:space:]]*DLL Name:[[:space:]]*//p' | tr -d '\r')
+          done
+
+          if [ "$copied" -eq 0 ]; then
+            echo "ERROR: No UCRT64 runtime DLLs discovered."
+            exit 1
+          fi
+          echo "Bundled $copied UCRT64 runtime DLLs."
+
+      - name: Smoke test standalone binary without MSYS2 in PATH
+        shell: pwsh
+        run: |
+          $stage = Join-Path $PWD "dist\ccx-windows-x86_64"
+          $ccx = Join-Path $stage "ccx.exe"
+
+          # Strip any MSYS2 directories from PATH to verify self-contained execution
+          $cleanPath = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch 'msys' }) -join ';'
+          $env:PATH = "$stage;$cleanPath"
+
+          $verOut = (& $ccx -v 2>&1 | Out-String)
+          Write-Host $verOut
+          if ($verOut -notmatch 'MUMPS') {
+            Write-Error "Expected MUMPS in 'ccx -v' output."
+            exit 1
+          }
+
+          $tmp = Join-Path $env:RUNNER_TEMP "ccx_smoke"
+          New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+          Copy-Item "test\achtel2.inp" -Destination $tmp
+          Push-Location $tmp
+          try {
+            & $ccx achtel2 | Tee-Object -Variable runLog
+            if (($runLog | Out-String) -notmatch 'Job finished') {
+              Write-Error "Smoke test did not finish cleanly."
+              exit 1
+            }
+            if (-not (Test-Path "achtel2.dat") -or (Get-Item "achtel2.dat").Length -eq 0) {
+              Write-Error "achtel2.dat is missing or empty."
+              exit 1
+            }
+          } finally {
+            Pop-Location
+          }
+
+      - name: Package archive
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist\ccx-windows-x86_64\*" -DestinationPath "dist\ccx-windows-x86_64.zip" -Force
+
+      - name: Upload Windows release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-x86_64
+          path: |
+            dist/ccx-windows-x86_64.zip
+            dist/ccx-windows-x86_64.solvers.txt
+
+  # ============================================================================
+  # 2. Linux (x86_64 & ARM64) - MUMPS + OpenBLAS + ARPACK
+  # ============================================================================
+  build-linux:
+    name: Build Linux (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x86_64
+          - os: ubuntu-24.04-arm
+            platform: linux-arm64
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential gfortran cmake ninja-build \
+            libarpack2-dev libopenblas-dev liblapack-dev \
+            libmumps-seq-dev patchelf
+
+      - name: Configure and build CalculiX
+        run: |
+          cmake -B build_release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCCX_NATIVE=OFF \
+            -DCCX_BLAS=OPENBLAS \
+            -DCCX_USE_MUMPS=ON \
+            -DCCX_USE_PARDISO=OFF \
+            -DCCX_USE_SPOOLES=OFF \
+            -DCCX_USE_ACCELERATE=OFF \
+            -DCCX_USE_ARPACK=ON
+          cmake --build build_release -j$(nproc)
+
+      - name: Stage executable and bundle shared libraries
+        run: |
+          set -e
+          PLATFORM="${{ matrix.platform }}"
+          STAGE="dist/ccx-${PLATFORM}"
+          mkdir -p "$STAGE/bin" "$STAGE/lib"
+          cp build_release/CalculiX "$STAGE/bin/CalculiX"
+          chmod 755 "$STAGE/bin/CalculiX"
+          ln -s CalculiX "$STAGE/bin/ccx"
+          cp build_release/ccx_solvers.txt "dist/ccx-${PLATFORM}.solvers.txt"
+
+          # Copy all non-core shared libraries resolved by ldd, dereferencing symlinks to SONAME
+          while IFS= read -r line; do
+            case "$line" in
+              *" => /"*)
+                soname=$(echo "$line" | awk '{print $1}')
+                target=$(echo "$line" | awk '{print $3}')
+                case "$soname" in
+                  linux-vdso*|ld-linux*|libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|libgcc_s.so.*)
+                    continue
+                    ;;
+                esac
+                if [ -f "$target" ]; then
+                  cp -L "$target" "$STAGE/lib/$soname"
+                fi
+                ;;
+            esac
+          done < <(ldd build_release/CalculiX)
+
+          patchelf --force-rpath --set-rpath '$ORIGIN/../lib:$ORIGIN/../lib/ccx-multisolver' "$STAGE/bin/CalculiX"
+          for so in "$STAGE/lib"/*; do
+            [ -f "$so" ] || continue
+            chmod u+w "$so"
+            patchelf --force-rpath --set-rpath '$ORIGIN' "$so"
+          done
+
+      - name: Smoke test standalone binary
+        run: |
+          set -e
+          PLATFORM="${{ matrix.platform }}"
+          STAGE="$PWD/dist/ccx-${PLATFORM}"
+          echo "=== ldd check ==="
+          ldd "$STAGE/bin/CalculiX"
+
+          VER=$("$STAGE/bin/ccx" -v 2>&1 || true)
+          echo "$VER"
+          echo "$VER" | grep -q "MUMPS"
+
+          TMP="$RUNNER_TEMP/ccx_smoke"
+          mkdir -p "$TMP"
+          cp test/achtel2.inp "$TMP/"
+          (
+            cd "$TMP"
+            "$STAGE/bin/ccx" achtel2 | tee run.log
+            grep -q "Job finished" run.log
+            test -s achtel2.dat
+          )
+
+      - name: Package tarball
+        run: |
+          tar -C dist -czf "dist/ccx-${{ matrix.platform }}.tar.gz" "ccx-${{ matrix.platform }}"
+
+      - name: Upload Linux release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: |
+            dist/ccx-${{ matrix.platform }}.tar.gz
+            dist/ccx-${{ matrix.platform }}.solvers.txt
+
+  # ============================================================================
+  # 3. macOS (Apple Silicon arm64) - Apple Accelerate + Vendored MUMPS + ARPACK
+  # ============================================================================
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          brew update
+          brew install gcc arpack cmake ninja libomp
+
+      - name: Configure and build CalculiX
+        run: |
+          cmake -B build_release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCCX_NATIVE=OFF \
+            -DCCX_USE_ACCELERATE=ON \
+            -DCCX_USE_MUMPS=ON \
+            -DCCX_MUMPS_VENDORED=ON \
+            -DCCX_USE_SPOOLES=OFF \
+            -DCCX_USE_PARDISO=OFF \
+            -DCCX_USE_ARPACK=ON
+          cmake --build build_release -j$(sysctl -n hw.ncpu)
+
+      - name: Stage executable and bundle Homebrew dylibs
+        run: |
+          set -e
+          STAGE="dist/ccx-macos-arm64"
+          mkdir -p "$STAGE/bin" "$STAGE/lib"
+          cp build_release/CalculiX "$STAGE/bin/CalculiX"
+          chmod 755 "$STAGE/bin/CalculiX"
+          ln -s CalculiX "$STAGE/bin/ccx"
+          cp build_release/ccx_solvers.txt "dist/ccx-macos-arm64.solvers.txt"
+
+          python3 - "$STAGE/bin/CalculiX" "$STAGE/lib" << 'PY'
+          import os
+          import shutil
+          import subprocess
+          import sys
+          from collections import deque
+
+          exe_path = os.path.abspath(sys.argv[1])
+          lib_dir = os.path.abspath(sys.argv[2])
+
+          def otool_deps(path):
+              out = subprocess.check_output(["otool", "-L", path], text=True)
+              deps = []
+              for line in out.splitlines()[1:]:
+                  line = line.strip()
+                  if not line:
+                      continue
+                  dep = line.split(" (compatibility version", 1)[0].strip()
+                  deps.append(dep)
+              return deps
+
+          def is_system_lib(dep):
+              return dep.startswith("/System/") or dep.startswith("/usr/lib/")
+
+          def resolve_dep(dep, parent_real_dir):
+              if dep.startswith("@loader_path/"):
+                  cand = os.path.join(parent_real_dir, dep[len("@loader_path/"):])
+                  if os.path.exists(cand):
+                      return os.path.realpath(cand)
+              elif dep.startswith("@rpath/"):
+                  rel = dep[len("@rpath/"):]
+                  for base in (parent_real_dir, "/opt/homebrew/lib", "/opt/homebrew/opt/gcc/lib/gcc/current"):
+                      cand = os.path.join(base, rel)
+                      if os.path.exists(cand):
+                          return os.path.realpath(cand)
+              elif os.path.exists(dep):
+                  return os.path.realpath(dep)
+              raise FileNotFoundError(f"Could not resolve dylib {dep} (from {parent_real_dir})")
+
+          # Map bundled basename -> original realpath; track all dep strings per file
+          bundled = {}  # basename -> staged_path
+          queue = deque([(exe_path, os.path.dirname(exe_path), True)])
+          processed_files = []  # (staged_path, is_exe, original_deps)
+
+          while queue:
+              target_path, orig_real_dir, is_exe = queue.popleft()
+              deps = otool_deps(target_path)
+              non_sys = []
+              for dep in deps:
+                  if is_system_lib(dep):
+                      continue
+                  # Skip dylib's own install name (first line of otool -L for dylibs, though we sliced [1:])
+                  if not is_exe and os.path.basename(dep) == os.path.basename(target_path):
+                      # Still record if it's not matching staged id
+                      pass
+                  non_sys.append(dep)
+                  base = os.path.basename(dep)
+                  if base not in bundled:
+                      src_real = resolve_dep(dep, orig_real_dir)
+                      dst_path = os.path.join(lib_dir, base)
+                      shutil.copy2(src_real, dst_path)
+                      os.chmod(dst_path, 0o755)
+                      bundled[base] = dst_path
+                      queue.append((dst_path, os.path.dirname(src_real), False))
+              processed_files.append((target_path, is_exe, non_sys))
+
+          def add_rpath(path, rpath):
+              res = subprocess.run(
+                  ["install_name_tool", "-add_rpath", rpath, path],
+                  capture_output=True, text=True
+              )
+              if res.returncode != 0 and "would duplicate path" not in res.stderr:
+                  raise RuntimeError(f"install_name_tool -add_rpath failed on {path}: {res.stderr}")
+
+          for target_path, is_exe, non_sys in processed_files:
+              os.chmod(target_path, 0o755)
+              if not is_exe:
+                  base = os.path.basename(target_path)
+                  subprocess.check_call(["install_name_tool", "-id", f"@rpath/{base}", target_path])
+              for dep in non_sys:
+                  base = os.path.basename(dep)
+                  new_dep = f"@rpath/{base}"
+                  if dep != new_dep:
+                      subprocess.check_call(["install_name_tool", "-change", dep, new_dep, target_path])
+              if is_exe:
+                  add_rpath(target_path, "@loader_path/../lib")
+                  add_rpath(target_path, "@loader_path/../lib/ccx-multisolver")
+              else:
+                  add_rpath(target_path, "@loader_path")
+
+          # Ad-hoc sign dylibs first, then the executable
+          for dst_path in bundled.values():
+              subprocess.check_call(["codesign", "--force", "--sign", "-", dst_path])
+          subprocess.check_call(["codesign", "--force", "--sign", "-", exe_path])
+
+          # Verify no /opt/homebrew or /usr/local references remain
+          for check_path in [exe_path, *bundled.values()]:
+              for dep in otool_deps(check_path):
+                  if dep.startswith("/opt/homebrew") or dep.startswith("/usr/local"):
+                      raise RuntimeError(f"Unbundled reference in {check_path}: {dep}")
+
+          print(f"Successfully bundled {len(bundled)} dylibs into {lib_dir}")
+          PY
+
+      - name: Smoke test standalone binary
+        run: |
+          set -e
+          STAGE="$PWD/dist/ccx-macos-arm64"
+          echo "=== otool -L check ==="
+          otool -L "$STAGE/bin/CalculiX"
+
+          VER=$("$STAGE/bin/ccx" -v 2>&1 || true)
+          echo "$VER"
+          echo "$VER" | grep -q "ACCELERATE"
+          echo "$VER" | grep -q "MUMPS"
+
+          TMP="$RUNNER_TEMP/ccx_smoke"
+          mkdir -p "$TMP"
+          cp test/achtel2.inp "$TMP/"
+          (
+            cd "$TMP"
+            "$STAGE/bin/ccx" achtel2 | tee run.log
+            grep -q "Job finished" run.log
+            test -s achtel2.dat
+          )
+
+      - name: Package tarball
+        run: |
+          tar -C dist -czf "dist/ccx-macos-arm64.tar.gz" "ccx-macos-arm64"
+
+      - name: Upload macOS release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-arm64
+          path: |
+            dist/ccx-macos-arm64.tar.gz
+            dist/ccx-macos-arm64.solvers.txt
+
+  # ============================================================================
+  # 4. Generate SHA256SUMS.txt & Publish to GitHub Release
+  # ============================================================================
+  publish:
+    name: Package SHA256SUMS & Publish Release
+    needs: [build-windows, build-linux, build-macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum ccx-*.tar.gz ccx-*.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload combined release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ccx-release-bundle
+          path: release-assets/*
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -e
+          if [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          else
+            TAG="$INPUT_TAG"
+          fi
+
+          if [ -z "$TAG" ]; then
+            echo "No release tag specified (workflow_dispatch without release_tag); skipping GitHub Release upload."
+            exit 0
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Uploading assets to existing release $TAG..."
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            echo "Creating release $TAG and uploading assets..."
+            gh release create "$TAG" release-assets/* --generate-notes
+          fi

@@ -871,10 +871,14 @@ download_binary() {
     ok "SHA-256 verified."
 
     tar -xzf "${d}/${asset}" -C "$d"
-    local exe
+    local exe lib_dir
     exe="$(find "$d" -type f \( -name CalculiX -o -name ccx \) -perm -u+x | head -n 1)"
     [ -n "$exe" ] || die "No ccx executable found in ${asset}."
-    [ "${OS}" = "Darwin" ] && xattr -d com.apple.quarantine "$exe" 2>/dev/null || true
+    lib_dir="$(cd "$(dirname "$exe")/.." && pwd)/lib"
+    if [ "${OS}" = "Darwin" ]; then
+        xattr -d com.apple.quarantine "$exe" 2>/dev/null || true
+        [ -d "$lib_dir" ] && xattr -dr com.apple.quarantine "$lib_dir" 2>/dev/null || true
+    fi
 
     INSTALL_METHOD="binary"
     INSTALLED_NATIVE=0
@@ -887,6 +891,18 @@ download_binary() {
     BUILT_SOLVERS="${line%% (default:*}"
     DEFAULT_SOLVER="$(echo "$line" | sed -n 's/.*(default: \([A-Z]*\)).*/\1/p')"
     install_binary "$exe"
+
+    if [ -d "$lib_dir" ] && [ -n "$(ls -A "$lib_dir" 2>/dev/null)" ]; then
+        local dst_lib f
+        dst_lib="$(dirname "${BIN_DIR}")/lib/ccx-multisolver"
+        rm -rf "$dst_lib"
+        mkdir -p "$dst_lib"
+        cp -a "$lib_dir"/. "$dst_lib"/
+        [ "${OS}" = "Darwin" ] && xattr -dr com.apple.quarantine "$dst_lib" 2>/dev/null || true
+        while IFS= read -r f; do
+            INSTALLED_FILES+=("$f")
+        done < <(find "$dst_lib" \( -type f -o -type l \) | sort)
+    fi
 }
 
 # Release metadata ccx-<platform>.solvers.txt: line 1 solvers, line 2 default
@@ -995,6 +1011,20 @@ do_uninstall() {
     fi
 
     for f in "${files[@]}"; do rm -f "$f"; done
+    local lib_dirs=() d parent
+    for f in "${files[@]}"; do
+        parent="$(dirname "$f")"
+        case "$parent" in
+            */lib/ccx-multisolver)
+                lib_dirs+=("$parent")
+                ;;
+        esac
+    done
+    if [ ${#lib_dirs[@]} -gt 0 ]; then
+        while IFS= read -r d; do
+            rmdir "$d" 2>/dev/null || true
+        done < <(printf '%s\n' "${lib_dirs[@]}" | sort -u)
+    fi
     for f in "${rcs[@]}"; do remove_path_entry "$f"; done
     rm -rf "$CACHE_DIR"
     for m in "${manifests[@]}"; do rm -f "$m"; done
