@@ -40,6 +40,13 @@ static ITG mumps_prev_neq = 0;
 static ITG mumps_prev_nnz = 0;
 static ITG mumps_prev_sym = -1;
 
+static void mumps_print_ooc_hint(int error_code){
+  if(error_code == -13){
+    printf(" *HINT: MUMPS could not allocate workspace. You can try out-of-core mode\n"
+           "        with CCX_MUMPS_OUT_OF_CORE=1; this uses disk space for factor data.\n");
+  }
+}
+
 void mumps_cleanup(ITG *neq, ITG *symmetryflag, ITG *inputformat){
   if(mumps_initialized){
     id.job = -2; /* End / Release all internal MUMPS memory */
@@ -113,6 +120,11 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     id.icntl[7] = getenv("CCX_MUMPS_ICNTL8") ? atoi(getenv("CCX_MUMPS_ICNTL8")) : 77;
     id.icntl[13] = 80; /* ICNTL(14): 80% memory increase for dynamic pivoting */
     id.icntl[15] = getenv("CCX_MUMPS_ICNTL16") ? atoi(getenv("CCX_MUMPS_ICNTL16")) : (MUMPS_INT)nthread;
+    id.icntl[21] = (getenv("CCX_MUMPS_OUT_OF_CORE") &&
+                    atoi(getenv("CCX_MUMPS_OUT_OF_CORE")) != 0) ? 1 : 0;
+    if(id.icntl[21] == 1){
+      printf(" MUMPS out-of-core factorization enabled (ICNTL(22)=1)\n");
+    }
     id.icntl[23] = 1;  /* ICNTL(24): Detect null pivots for contact/MPC constraints */
     id.cntl[0]   = 0.01; /* CNTL(1): Numerical pivoting threshold */
     
@@ -140,6 +152,8 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
   /* Disable automatic scaling by default (0) to avoid numerical drift on reduced diagonal contact DOFs */
   id.icntl[7] = getenv("CCX_MUMPS_ICNTL8") ? atoi(getenv("CCX_MUMPS_ICNTL8")) : 0;
   id.icntl[15] = getenv("CCX_MUMPS_ICNTL16") ? atoi(getenv("CCX_MUMPS_ICNTL16")) : (MUMPS_INT)nthread;
+  id.icntl[21] = (getenv("CCX_MUMPS_OUT_OF_CORE") &&
+                  atoi(getenv("CCX_MUMPS_OUT_OF_CORE")) != 0) ? 1 : 0;
   /* Enable null pivot detection (ICNTL(24) = 1) */
   id.icntl[23] = 1;
   
@@ -273,6 +287,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     dmumps_c(&id);
     if(id.infog[0] < 0){
       printf(" *ERROR in MUMPS analysis phase: INFOG(1) = %d\n", (int)id.infog[0]);
+      mumps_print_ooc_hint((int)id.infog[0]);
       exit(1);
     }
     mumps_analyzed = 1;
@@ -283,6 +298,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
   dmumps_c(&id);
   if(id.infog[0] < 0){
     printf(" *ERROR in MUMPS factorization phase: INFOG(1) = %d\n", (int)id.infog[0]);
+    mumps_print_ooc_hint((int)id.infog[0]);
     exit(1);
   }
 }
@@ -303,6 +319,7 @@ void mumps_solve(double *b, ITG *neq, ITG *symmetryflag, ITG *inputformat, ITG *
   dmumps_c(&id);
   if(id.infog[0] < 0){
     printf(" *ERROR in MUMPS solve phase: INFOG(1) = %d\n", (int)id.infog[0]);
+    mumps_print_ooc_hint((int)id.infog[0]);
     fflush(stdout);
     exit(1);
   }
