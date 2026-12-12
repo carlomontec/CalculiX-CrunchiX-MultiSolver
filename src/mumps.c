@@ -42,8 +42,14 @@ static ITG mumps_prev_sym = -1;
 
 static void mumps_print_ooc_hint(int error_code){
   if(error_code == -13){
-    printf(" *HINT: MUMPS could not allocate workspace. You can try out-of-core mode\n"
-           "        with CCX_MUMPS_OUT_OF_CORE=1; this uses disk space for factor data.\n");
+    if(id.icntl[21] != 1){
+      printf(" *HINT: MUMPS could not allocate workspace. You can try out-of-core mode\n"
+             "        with CCX_MUMPS_OUT_OF_CORE=1; this uses disk space for factor data.\n");
+    }else{
+      printf(" *INFO: Out-of-core mode was already enabled. MUMPS still could not allocate\n"
+             "        workspace; this error does not identify whether RAM, disk, or another\n"
+             "        system allocation limit caused the failure.\n");
+    }
   }
 }
 
