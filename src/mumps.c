@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 #include "CalculiX.h"
 #include "mumps.h"
 #include "json_export.h"
@@ -39,6 +40,11 @@ static ITG mumps_analyzed = 0;
 static ITG mumps_prev_neq = 0;
 static ITG mumps_prev_nnz = 0;
 static ITG mumps_prev_sym = -1;
+static MUMPS_INT *mumps_prev_irn = NULL;
+static MUMPS_INT *mumps_prev_jcn = NULL;
+static double *mumps_prev_a = NULL;
+static ITG mumps_prev_matrix_valid = 0;
+static ITG mumps_snapshot_nnz = 0;
 
 static void mumps_print_ooc_hint(int error_code){
   if(error_code == -13){
@@ -55,6 +61,7 @@ static void mumps_print_ooc_hint(int error_code){
 
 void mumps_cleanup(ITG *neq, ITG *symmetryflag, ITG *inputformat){
   if(mumps_initialized){
+    printf(" Releasing retained MUMPS factors and workspace\n");
     id.job = -2; /* End / Release all internal MUMPS memory */
     dmumps_c(&id);
     mumps_initialized = 0;
@@ -62,10 +69,15 @@ void mumps_cleanup(ITG *neq, ITG *symmetryflag, ITG *inputformat){
     mumps_prev_neq = 0;
     mumps_prev_nnz = 0;
     mumps_prev_sym = -1;
+    mumps_prev_matrix_valid = 0;
+    mumps_snapshot_nnz = 0;
   }
   if(id.irn){ SFREE(id.irn); id.irn = NULL; }
   if(id.jcn){ SFREE(id.jcn); id.jcn = NULL; }
   if(id.a)  { SFREE(id.a);   id.a = NULL; }
+  if(mumps_prev_irn){ SFREE(mumps_prev_irn); mumps_prev_irn = NULL; }
+  if(mumps_prev_jcn){ SFREE(mumps_prev_jcn); mumps_prev_jcn = NULL; }
+  if(mumps_prev_a){ SFREE(mumps_prev_a); mumps_prev_a = NULL; }
 }
 
 void mumps_factor(double *ad, double *au, double *adb, double *aub,
@@ -74,6 +86,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
                   ITG *jq, ITG *nzs3){
 
   ITG i, j, k, l;
+  ITG matrix_unchanged = 0;
   ITG nnz = 0;
   char *env;
   ITG nthread = 1;
@@ -287,25 +300,69 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     }
   }
 
-  /* 5. Symbolic Analysis (JOB = 1) - only needed on first call or when sparsity changes */
+  /* Reuse numeric factors only when the complete assembled coordinate matrix
+     is byte-for-byte identical. This includes the effective values after sigma. */
+  if(mumps_prev_matrix_valid && mumps_snapshot_nnz == nnz &&
+     mumps_prev_sym == target_sym && mumps_prev_neq == *neq &&
+     mumps_prev_irn && mumps_prev_jcn && mumps_prev_a &&
+     memcmp(mumps_prev_irn,id.irn,(size_t)nnz*sizeof(MUMPS_INT)) == 0 &&
+     memcmp(mumps_prev_jcn,id.jcn,(size_t)nnz*sizeof(MUMPS_INT)) == 0 &&
+     memcmp(mumps_prev_a,id.a,(size_t)nnz*sizeof(double)) == 0){
+    matrix_unchanged = 1;
+    printf(" Reusing MUMPS numeric factorization (assembled matrix unchanged)\n");
+  }else if(mumps_prev_matrix_valid){
+    printf(" MUMPS matrix changed; numeric factorization required\n");
+  }
+
+  /* Pattern changes require fresh symbolic analysis. */
+  if(mumps_analyzed && !matrix_unchanged){
+    if(mumps_prev_matrix_valid &&
+       (mumps_snapshot_nnz != nnz || mumps_prev_neq != *neq || mumps_prev_sym != target_sym ||
+        memcmp(mumps_prev_irn,id.irn,(size_t)nnz*sizeof(MUMPS_INT)) != 0 ||
+        memcmp(mumps_prev_jcn,id.jcn,(size_t)nnz*sizeof(MUMPS_INT)) != 0)){
+      /* Re-enter through the normal initialization path with the new pattern. */
+      mumps_cleanup(neq, symmetryflag, inputformat);
+      mumps_factor(ad,au,adb,aub,sigma,icol,irow,neq,nzs,symmetryflag,inputformat,jq,nzs3);
+      return;
+    }
+  }
+
+  /* 6. Symbolic Analysis (JOB = 1) - only needed on first call or when sparsity changes */
   if(!mumps_analyzed){
     id.job = 1;
     dmumps_c(&id);
     if(id.infog[0] < 0){
       printf(" *ERROR in MUMPS analysis phase: INFOG(1) = %d\n", (int)id.infog[0]);
       mumps_print_ooc_hint((int)id.infog[0]);
+      mumps_cleanup(neq, symmetryflag, inputformat);
       exit(1);
     }
     mumps_analyzed = 1;
   }
 
-  /* 6. Numerical Factorization (JOB = 2) */
-  id.job = 2;
-  dmumps_c(&id);
-  if(id.infog[0] < 0){
-    printf(" *ERROR in MUMPS factorization phase: INFOG(1) = %d\n", (int)id.infog[0]);
-    mumps_print_ooc_hint((int)id.infog[0]);
-    exit(1);
+  /* 7. Numerical factorization is skipped only for an exact matrix match. */
+  if(!matrix_unchanged){
+    id.job = 2;
+    dmumps_c(&id);
+    if(id.infog[0] < 0){
+      printf(" *ERROR in MUMPS factorization phase: INFOG(1) = %d\n", (int)id.infog[0]);
+      mumps_print_ooc_hint((int)id.infog[0]);
+      mumps_cleanup(neq, symmetryflag, inputformat);
+      exit(1);
+    }
+    if(mumps_prev_irn){ SFREE(mumps_prev_irn); mumps_prev_irn = NULL; }
+    if(mumps_prev_jcn){ SFREE(mumps_prev_jcn); mumps_prev_jcn = NULL; }
+    if(mumps_prev_a){ SFREE(mumps_prev_a); mumps_prev_a = NULL; }
+    NNEW(mumps_prev_irn,MUMPS_INT,nnz);
+    NNEW(mumps_prev_jcn,MUMPS_INT,nnz);
+    NNEW(mumps_prev_a,double,nnz);
+    memcpy(mumps_prev_irn,id.irn,(size_t)nnz*sizeof(MUMPS_INT));
+    memcpy(mumps_prev_jcn,id.jcn,(size_t)nnz*sizeof(MUMPS_INT));
+    memcpy(mumps_prev_a,id.a,(size_t)nnz*sizeof(double));
+    mumps_prev_matrix_valid = 1;
+    mumps_snapshot_nnz = nnz;
+    mumps_prev_neq = *neq;
+    mumps_prev_sym = target_sym;
   }
 }
 
@@ -327,6 +384,7 @@ void mumps_solve(double *b, ITG *neq, ITG *symmetryflag, ITG *inputformat, ITG *
     printf(" *ERROR in MUMPS solve phase: INFOG(1) = %d\n", (int)id.infog[0]);
     mumps_print_ooc_hint((int)id.infog[0]);
     fflush(stdout);
+    mumps_cleanup(neq, symmetryflag, inputformat);
     exit(1);
   }
 }
@@ -343,7 +401,6 @@ void mumps_main(double *ad, double *au, double *adb, double *aub,
 
   mumps_solve(b, neq, symmetryflag, inputformat, nrhs);
 
-  mumps_cleanup(neq, symmetryflag, inputformat);
 }
 
 #endif
