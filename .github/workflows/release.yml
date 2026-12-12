@@ -255,11 +255,11 @@ jobs:
             dist/ccx-${{ matrix.platform }}.solvers.txt
 
   # ============================================================================
-  # 3. macOS (Apple Silicon arm64) - Apple Accelerate + Vendored MUMPS + ARPACK
+  # 3. macOS (Apple Silicon arm64) - Apple Accelerate + ARPACK
   # ============================================================================
   build-macos:
     name: Build macOS (arm64)
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -275,8 +275,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DCCX_NATIVE=OFF \
             -DCCX_USE_ACCELERATE=ON \
-            -DCCX_USE_MUMPS=ON \
-            -DCCX_MUMPS_VENDORED=ON \
+            -DCCX_USE_MUMPS=OFF \
             -DCCX_USE_SPOOLES=OFF \
             -DCCX_USE_PARDISO=OFF \
             -DCCX_USE_ARPACK=ON
@@ -406,7 +405,6 @@ jobs:
           VER=$("$STAGE/bin/ccx" -v 2>&1 || true)
           echo "$VER"
           echo "$VER" | grep -q "ACCELERATE"
-          echo "$VER" | grep -q "MUMPS"
 
           TMP="$RUNNER_TEMP/ccx_smoke"
           mkdir -p "$TMP"
