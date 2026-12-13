@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   # ============================================================================
-  # 1. Windows x86_64 (MSYS2 UCRT64) - MUMPS + OpenBLAS + ARPACK
+  # 1. Windows x86_64 (MSYS2 UCRT64) - Single-file ccx.exe (MUMPS + OpenBLAS)
   # ============================================================================
   build-windows:
     name: Build Windows (x86_64)
@@ -47,12 +47,13 @@ jobs:
             mingw-w64-ucrt-x86_64-scotch
             mingw-w64-ucrt-x86_64-pkgconf
 
-      - name: Configure and build CalculiX
+      - name: Configure and build CalculiX (static)
         shell: msys2 {0}
         run: |
           cmake -B build_release -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="/ucrt64" \
+            -DCCX_STATIC_LIBS=ON \
             -DCCX_NATIVE=OFF \
             -DCCX_BLAS=OPENBLAS \
             -DCCX_USE_MUMPS=ON \
@@ -62,50 +63,35 @@ jobs:
             -DCCX_USE_ARPACK=ON
           cmake --build build_release -j
 
-      - name: Stage executable and UCRT64 runtime DLLs
+      - name: Stage single-file ccx.exe and verify zero UCRT64 DLL dependencies
         shell: msys2 {0}
         run: |
           set -e
           STAGE="dist/ccx-windows-x86_64"
           mkdir -p "$STAGE"
-          cp build_release/CalculiX.exe "$STAGE/CalculiX.exe"
           cp build_release/CalculiX.exe "$STAGE/ccx.exe"
           cp build_release/ccx_solvers.txt "dist/ccx-windows-x86_64.solvers.txt"
 
-          declare -A seen
-          queue=("$STAGE/ccx.exe")
-          copied=0
-          while [ ${#queue[@]} -gt 0 ]; do
-            cur="${queue[0]}"
-            queue=("${queue[@]:1}")
-            while IFS= read -r dll; do
-              [ -n "$dll" ] || continue
-              if [ -z "${seen[$dll]+x}" ]; then
-                seen[$dll]=1
-                if [ -f "/ucrt64/bin/$dll" ]; then
-                  cp "/ucrt64/bin/$dll" "$STAGE/"
-                  queue+=("/ucrt64/bin/$dll")
-                  copied=$((copied + 1))
-                fi
-              fi
-            done < <(objdump -p "$cur" 2>/dev/null | sed -n 's/^[[:space:]]*DLL Name:[[:space:]]*//p' | tr -d '\r')
-          done
+          echo "=== DLL Dependencies ==="
+          objdump -p "$STAGE/ccx.exe" | sed -n 's/^[[:space:]]*DLL Name:[[:space:]]*//p' | tr -d '\r' | tee /tmp/win_dlls.txt
 
-          if [ "$copied" -eq 0 ]; then
-            echo "ERROR: No UCRT64 runtime DLLs discovered."
-            exit 1
-          fi
-          echo "Bundled $copied UCRT64 runtime DLLs."
+          while IFS= read -r dll; do
+            [ -n "$dll" ] || continue
+            if [ -f "/ucrt64/bin/$dll" ]; then
+              echo "ERROR: Unexpected MSYS2/UCRT64 DLL dependency: $dll"
+              exit 1
+            fi
+          done < /tmp/win_dlls.txt
 
-      - name: Smoke test standalone binary without MSYS2 in PATH
+      - name: Smoke test single-file ccx.exe without MSYS2 in PATH
         shell: pwsh
         run: |
           $stage = Join-Path $PWD "dist\ccx-windows-x86_64"
           $ccx = Join-Path $stage "ccx.exe"
 
-          # Strip any MSYS2 directories from PATH to verify self-contained execution
+          # Strip any MSYS2 directories from PATH to verify standalone execution
           $cleanPath = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch 'msys' }) -join ';'
-          $env:PATH = "$stage;$cleanPath"
+          $env:PATH = $cleanPath
 
           $verOut = (& $ccx -v 2>&1 | Out-String)
           Write-Host $verOut
@@ -132,7 +118,7 @@ jobs:
             Pop-Location
           }
 
-      - name: Package archive
+      - name: Package zip archive
         shell: pwsh
         run: |
           Compress-Archive -Path "dist\ccx-windows-x86_64\*" -DestinationPath "dist\ccx-windows-x86_64.zip" -Force
@@ -146,7 +132,7 @@ jobs:
             dist/ccx-windows-x86_64.solvers.txt
 
   # ============================================================================
-  # 2. Linux (x86_64 & ARM64) - MUMPS + OpenBLAS + ARPACK
+  # 2. Linux (x86_64 & ARM64) - Single-file ccx (MUMPS + OpenBLAS + ARPACK)
   # ============================================================================
   build-linux:
     name: Build Linux (${{ matrix.platform }})
@@ -169,12 +155,13 @@ jobs:
           sudo apt-get install -y \
             build-essential gfortran cmake ninja-build \
             libarpack2-dev libopenblas-dev liblapack-dev \
-            libmumps-seq-dev patchelf
+            libmumps-seq-dev libz-dev libbz2-dev liblzma-dev
 
-      - name: Configure and build CalculiX
+      - name: Configure and build CalculiX (static libs)
         run: |
           cmake -B build_release -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
+            -DCCX_STATIC_LIBS=ON \
             -DCCX_NATIVE=OFF \
             -DCCX_BLAS=OPENBLAS \
             -DCCX_USE_MUMPS=ON \
@@ -184,51 +171,42 @@ jobs:
             -DCCX_USE_ARPACK=ON
           cmake --build build_release -j$(nproc)
 
-      - name: Stage executable and bundle shared libraries
+      - name: Stage single-file ccx and verify only core system libs are linked
         run: |
           set -e
           PLATFORM="${{ matrix.platform }}"
           STAGE="dist/ccx-${PLATFORM}"
-          mkdir -p "$STAGE/bin" "$STAGE/lib"
-          cp build_release/CalculiX "$STAGE/bin/CalculiX"
-          chmod 755 "$STAGE/bin/CalculiX"
-          ln -s CalculiX "$STAGE/bin/ccx"
+          mkdir -p "$STAGE"
+          cp build_release/CalculiX "$STAGE/ccx"
+          chmod 755 "$STAGE/ccx"
           cp build_release/ccx_solvers.txt "dist/ccx-${PLATFORM}.solvers.txt"
 
-          # Copy all non-core shared libraries resolved by ldd, dereferencing symlinks to SONAME
+          echo "=== ldd check ==="
+          ldd "$STAGE/ccx" | tee /tmp/linux_ldd.txt
           while IFS= read -r line; do
             case "$line" in
-              *" => /"*)
+              *" => /"*|*"ld-linux"*)
                 soname=$(echo "$line" | awk '{print $1}')
-                target=$(echo "$line" | awk '{print $3}')
                 case "$soname" in
-                  linux-vdso*|ld-linux*|libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|libgcc_s.so.*)
+                  linux-vdso*|*/ld-linux*|ld-linux*|libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|libgcc_s.so.*)
                     continue
                     ;;
+                  *)
+                    echo "ERROR: Unexpected non-core dynamic library dependency: $line"
+                    exit 1
+                    ;;
                 esac
-                if [ -f "$target" ]; then
-                  cp -L "$target" "$STAGE/lib/$soname"
-                fi
                 ;;
             esac
-          done < <(ldd build_release/CalculiX)
+          done < /tmp/linux_ldd.txt
 
-          patchelf --force-rpath --set-rpath '$ORIGIN/../lib:$ORIGIN/../lib/ccx-multisolver' "$STAGE/bin/CalculiX"
-          for so in "$STAGE/lib"/*; do
-            [ -f "$so" ] || continue
-            chmod u+w "$so"
-            patchelf --force-rpath --set-rpath '$ORIGIN' "$so"
-          done
-
-      - name: Smoke test standalone binary
+      - name: Smoke test single-file binary
         run: |
           set -e
           PLATFORM="${{ matrix.platform }}"
-          STAGE="$PWD/dist/ccx-${PLATFORM}"
-          echo "=== ldd check ==="
-          ldd "$STAGE/bin/CalculiX"
+          CCX="$PWD/dist/ccx-${PLATFORM}/ccx"
 
-          VER=$("$STAGE/bin/ccx" -v 2>&1 || true)
+          VER=$("$CCX" -v 2>&1 || true)
           echo "$VER"
           echo "$VER" | grep -q "MUMPS"
 
@@ -237,12 +215,12 @@ jobs:
           cp test/achtel2.inp "$TMP/"
           (
             cd "$TMP"
-            "$STAGE/bin/ccx" achtel2 | tee run.log
+            "$CCX" achtel2 | tee run.log
             grep -q "Job finished" run.log
             test -s achtel2.dat
           )
 
-      - name: Package tarball
+      - name: Package tar.gz archive
         run: |
           tar -C dist -czf "dist/ccx-${{ matrix.platform }}.tar.gz" "ccx-${{ matrix.platform }}"
 
@@ -255,7 +233,7 @@ jobs:
             dist/ccx-${{ matrix.platform }}.solvers.txt
 
   # ============================================================================
-  # 3. macOS (Apple Silicon arm64) - Apple Accelerate + ARPACK
+  # 3. macOS (Apple Silicon arm64) - Single-file ccx (Apple Accelerate + ARPACK)
   # ============================================================================
   build-macos:
     name: Build macOS (arm64)
@@ -267,12 +245,34 @@ jobs:
       - name: Install build dependencies
         run: |
           brew update
-          brew install gcc arpack cmake ninja libomp
+          brew install gcc cmake ninja libomp
 
-      - name: Configure and build CalculiX
+      - name: Build static arpack-ng (no MPI)
+        run: |
+          set -e
+          ARPACK_VER="3.9.1"
+          mkdir -p "$RUNNER_TEMP/arpack-src" "$RUNNER_TEMP/arpack-static"
+          curl -fsSL "https://github.com/opencollab/arpack-ng/archive/refs/tags/${ARPACK_VER}.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/arpack-src" --strip-components=1
+          cmake -S "$RUNNER_TEMP/arpack-src" -B "$RUNNER_TEMP/arpack-build" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/arpack-static" \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DMPI=OFF \
+            -DICB=OFF \
+            -DEXAMPLES=OFF \
+            -DTESTS=OFF \
+            -DBLAS_LIBRARIES="-framework Accelerate" \
+            -DLAPACK_LIBRARIES="-framework Accelerate"
+          cmake --build "$RUNNER_TEMP/arpack-build" -j$(sysctl -n hw.ncpu)
+          cmake --install "$RUNNER_TEMP/arpack-build"
+
+      - name: Configure and build CalculiX (static libs)
         run: |
           cmake -B build_release -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/arpack-static" \
+            -DCCX_STATIC_LIBS=ON \
             -DCCX_NATIVE=OFF \
             -DCCX_USE_ACCELERATE=ON \
             -DCCX_USE_MUMPS=OFF \
@@ -281,128 +281,29 @@ jobs:
             -DCCX_USE_ARPACK=ON
           cmake --build build_release -j$(sysctl -n hw.ncpu)
 
-      - name: Stage executable and bundle Homebrew dylibs
+      - name: Stage single-file ccx, sign, and verify zero external dylibs
         run: |
           set -e
           STAGE="dist/ccx-macos-arm64"
-          mkdir -p "$STAGE/bin" "$STAGE/lib"
-          cp build_release/CalculiX "$STAGE/bin/CalculiX"
-          chmod 755 "$STAGE/bin/CalculiX"
-          ln -s CalculiX "$STAGE/bin/ccx"
+          mkdir -p "$STAGE"
+          cp build_release/CalculiX "$STAGE/ccx"
+          chmod 755 "$STAGE/ccx"
+          codesign --force --sign - "$STAGE/ccx"
           cp build_release/ccx_solvers.txt "dist/ccx-macos-arm64.solvers.txt"
 
-          python3 - "$STAGE/bin/CalculiX" "$STAGE/lib" << 'PY'
-          import os
-          import shutil
-          import subprocess
-          import sys
-          from collections import deque
+          echo "=== otool -L check ==="
+          otool -L "$STAGE/ccx"
+          if otool -L "$STAGE/ccx" | tail -n +2 | awk '{print $1}' | grep -qvE '^(/System/|/usr/lib/)'; then
+            echo "ERROR: Unexpected non-system dylib dependency in $STAGE/ccx"
+            exit 1
+          fi
 
-          exe_path = os.path.abspath(sys.argv[1])
-          lib_dir = os.path.abspath(sys.argv[2])
-
-          def otool_deps(path):
-              out = subprocess.check_output(["otool", "-L", path], text=True)
-              deps = []
-              for line in out.splitlines()[1:]:
-                  line = line.strip()
-                  if not line:
-                      continue
-                  dep = line.split(" (compatibility version", 1)[0].strip()
-                  deps.append(dep)
-              return deps
-
-          def is_system_lib(dep):
-              return dep.startswith("/System/") or dep.startswith("/usr/lib/")
-
-          def resolve_dep(dep, parent_real_dir):
-              if dep.startswith("@loader_path/"):
-                  cand = os.path.join(parent_real_dir, dep[len("@loader_path/"):])
-                  if os.path.exists(cand):
-                      return os.path.realpath(cand)
-              elif dep.startswith("@rpath/"):
-                  rel = dep[len("@rpath/"):]
-                  for base in (parent_real_dir, "/opt/homebrew/lib", "/opt/homebrew/opt/gcc/lib/gcc/current"):
-                      cand = os.path.join(base, rel)
-                      if os.path.exists(cand):
-                          return os.path.realpath(cand)
-              elif os.path.exists(dep):
-                  return os.path.realpath(dep)
-              raise FileNotFoundError(f"Could not resolve dylib {dep} (from {parent_real_dir})")
-
-          # Map bundled basename -> original realpath; track all dep strings per file
-          bundled = {}  # basename -> staged_path
-          queue = deque([(exe_path, os.path.dirname(exe_path), True)])
-          processed_files = []  # (staged_path, is_exe, original_deps)
-
-          while queue:
-              target_path, orig_real_dir, is_exe = queue.popleft()
-              deps = otool_deps(target_path)
-              non_sys = []
-              for dep in deps:
-                  if is_system_lib(dep):
-                      continue
-                  # Skip dylib's own install name (first line of otool -L for dylibs, though we sliced [1:])
-                  if not is_exe and os.path.basename(dep) == os.path.basename(target_path):
-                      # Still record if it's not matching staged id
-                      pass
-                  non_sys.append(dep)
-                  base = os.path.basename(dep)
-                  if base not in bundled:
-                      src_real = resolve_dep(dep, orig_real_dir)
-                      dst_path = os.path.join(lib_dir, base)
-                      shutil.copy2(src_real, dst_path)
-                      os.chmod(dst_path, 0o755)
-                      bundled[base] = dst_path
-                      queue.append((dst_path, os.path.dirname(src_real), False))
-              processed_files.append((target_path, is_exe, non_sys))
-
-          def add_rpath(path, rpath):
-              res = subprocess.run(
-                  ["install_name_tool", "-add_rpath", rpath, path],
-                  capture_output=True, text=True
-              )
-              if res.returncode != 0 and "would duplicate path" not in res.stderr:
-                  raise RuntimeError(f"install_name_tool -add_rpath failed on {path}: {res.stderr}")
-
-          for target_path, is_exe, non_sys in processed_files:
-              os.chmod(target_path, 0o755)
-              if not is_exe:
-                  base = os.path.basename(target_path)
-                  subprocess.check_call(["install_name_tool", "-id", f"@rpath/{base}", target_path])
-              for dep in non_sys:
-                  base = os.path.basename(dep)
-                  new_dep = f"@rpath/{base}"
-                  if dep != new_dep:
-                      subprocess.check_call(["install_name_tool", "-change", dep, new_dep, target_path])
-              if is_exe:
-                  add_rpath(target_path, "@loader_path/../lib")
-                  add_rpath(target_path, "@loader_path/../lib/ccx-multisolver")
-              else:
-                  add_rpath(target_path, "@loader_path")
-
-          # Ad-hoc sign dylibs first, then the executable
-          for dst_path in bundled.values():
-              subprocess.check_call(["codesign", "--force", "--sign", "-", dst_path])
-          subprocess.check_call(["codesign", "--force", "--sign", "-", exe_path])
-
-          # Verify no /opt/homebrew or /usr/local references remain
-          for check_path in [exe_path, *bundled.values()]:
-              for dep in otool_deps(check_path):
-                  if dep.startswith("/opt/homebrew") or dep.startswith("/usr/local"):
-                      raise RuntimeError(f"Unbundled reference in {check_path}: {dep}")
-
-          print(f"Successfully bundled {len(bundled)} dylibs into {lib_dir}")
-          PY
-
-      - name: Smoke test standalone binary
+      - name: Smoke test single-file binary
         run: |
           set -e
-          STAGE="$PWD/dist/ccx-macos-arm64"
-          echo "=== otool -L check ==="
-          otool -L "$STAGE/bin/CalculiX"
+          CCX="$PWD/dist/ccx-macos-arm64/ccx"
 
-          VER=$("$STAGE/bin/ccx" -v 2>&1 || true)
+          VER=$("$CCX" -v 2>&1 || true)
           echo "$VER"
           echo "$VER" | grep -q "ACCELERATE"
 
@@ -411,12 +312,12 @@ jobs:
           cp test/achtel2.inp "$TMP/"
           (
             cd "$TMP"
-            "$STAGE/bin/ccx" achtel2 | tee run.log
+            "$CCX" achtel2 | tee run.log
             grep -q "Job finished" run.log
             test -s achtel2.dat
           )
 
-      - name: Package tarball
+      - name: Package tar.gz archive
         run: |
           tar -C dist -czf "dist/ccx-macos-arm64.tar.gz" "ccx-macos-arm64"
 
