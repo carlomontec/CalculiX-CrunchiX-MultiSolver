@@ -87,6 +87,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
 
   ITG i, j, k, l;
   ITG matrix_unchanged = 0;
+  ITG new_mumps_instance = 0;
   ITG nnz = 0;
   char *env;
   ITG nthread = 1;
@@ -114,6 +115,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     dmumps_c(&id);
     mumps_initialized = 1;
     mumps_analyzed = 0;
+    new_mumps_instance = 1;
     mumps_prev_sym = target_sym;
     mumps_prev_neq = *neq;
 
@@ -139,11 +141,6 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     id.icntl[7] = getenv("CCX_MUMPS_ICNTL8") ? atoi(getenv("CCX_MUMPS_ICNTL8")) : 77;
     id.icntl[13] = 80; /* ICNTL(14): 80% memory increase for dynamic pivoting */
     id.icntl[15] = getenv("CCX_MUMPS_ICNTL16") ? atoi(getenv("CCX_MUMPS_ICNTL16")) : (MUMPS_INT)nthread;
-    id.icntl[21] = (getenv("CCX_MUMPS_OUT_OF_CORE") &&
-                    atoi(getenv("CCX_MUMPS_OUT_OF_CORE")) != 0) ? 1 : 0;
-    if(id.icntl[21] == 1){
-      printf(" MUMPS out-of-core factorization enabled (ICNTL(22)=1)\n");
-    }
     id.icntl[23] = 1;  /* ICNTL(24): Detect null pivots for contact/MPC constraints */
     id.cntl[0]   = 0.01; /* CNTL(1): Numerical pivoting threshold */
     
@@ -173,6 +170,9 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
   id.icntl[15] = getenv("CCX_MUMPS_ICNTL16") ? atoi(getenv("CCX_MUMPS_ICNTL16")) : (MUMPS_INT)nthread;
   id.icntl[21] = (getenv("CCX_MUMPS_OUT_OF_CORE") &&
                   atoi(getenv("CCX_MUMPS_OUT_OF_CORE")) != 0) ? 1 : 0;
+  if(new_mumps_instance && id.icntl[21] == 1){
+    printf(" MUMPS out-of-core factorization enabled (ICNTL(22)=1)\n");
+  }
   /* Enable null pivot detection (ICNTL(24) = 1) */
   id.icntl[23] = 1;
   
