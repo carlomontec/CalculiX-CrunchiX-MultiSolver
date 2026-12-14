@@ -189,7 +189,7 @@ jobs:
               *" => /"*|*"ld-linux"*)
                 soname=$(echo "$line" | awk '{print $1}')
                 case "$soname" in
-                  linux-vdso*|*/ld-linux*|ld-linux*|libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|libgcc_s.so.*)
+                  linux-vdso*|*/ld-linux*|ld-linux*|libc.so.*|libm.so.*|libmvec.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|libgcc_s.so.*)
                     continue
                     ;;
                   *)
