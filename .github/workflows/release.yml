@@ -155,7 +155,8 @@ jobs:
           sudo apt-get install -y \
             build-essential gfortran cmake ninja-build \
             libarpack2-dev libopenblas-dev liblapack-dev \
-            libmumps-seq-dev libz-dev libbz2-dev liblzma-dev
+            libmumps-seq-dev libscotch-dev libmetis-dev \
+            libz-dev libbz2-dev liblzma-dev
 
       - name: Configure and build CalculiX (static libs)
         run: |
