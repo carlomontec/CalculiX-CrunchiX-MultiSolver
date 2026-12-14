@@ -890,15 +890,7 @@ if(CCX_USE_SPOOLES AND SPOOLES_INCLUDE_DIR)
 endif()
 
 if(CCX_STATIC_LIBS)
-    if(WIN32)
-        target_link_libraries(CalculiX_lib PUBLIC "-Wl,--start-group" ${EXTRA_LINK_LIBS} "-Wl,--end-group")
-        if(CCX_USE_OPENMP)
-            target_compile_options(CalculiX_lib PRIVATE
-                $<$<COMPILE_LANGUAGE:C>:-fopenmp>
-                $<$<COMPILE_LANGUAGE:Fortran>:-fopenmp>
-            )
-        endif()
-    elseif(APPLE)
+    if(APPLE)
         target_link_libraries(CalculiX_lib PUBLIC ${EXTRA_LINK_LIBS})
         if(CCX_USE_OPENMP)
             target_compile_options(CalculiX_lib PRIVATE
@@ -907,7 +899,26 @@ if(CCX_STATIC_LIBS)
             )
         endif()
     else()
-        target_link_libraries(CalculiX_lib PUBLIC "-Wl,--start-group" ${EXTRA_LINK_LIBS} "-Wl,--end-group")
+        list(REMOVE_ITEM CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES gfortran quadmath)
+        set(_ccx_runtime_static_libs)
+        set(_ccx_runtime_names libgfortran.a libquadmath.a)
+        if(CCX_USE_OPENMP)
+            list(APPEND _ccx_runtime_names libgomp.a)
+        endif()
+        if(WIN32)
+            list(APPEND _ccx_runtime_names libwinpthread.a)
+        endif()
+        foreach(_rt_lib IN LISTS _ccx_runtime_names)
+            execute_process(
+                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=${_rt_lib}
+                OUTPUT_VARIABLE _rt_lib_path
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+            )
+            if(_rt_lib_path AND EXISTS "${_rt_lib_path}" AND NOT _rt_lib_path STREQUAL "${_rt_lib}")
+                list(APPEND _ccx_runtime_static_libs "${_rt_lib_path}")
+            endif()
+        endforeach()
+        target_link_libraries(CalculiX_lib PUBLIC "-Wl,--start-group" ${EXTRA_LINK_LIBS} ${_ccx_runtime_static_libs} "-Wl,--end-group")
         if(CCX_USE_OPENMP)
             target_compile_options(CalculiX_lib PRIVATE
                 $<$<COMPILE_LANGUAGE:C>:-fopenmp>
@@ -931,27 +942,6 @@ target_link_libraries(CalculiX PRIVATE CalculiX_lib)
 
 if(CCX_STATIC_LIBS)
     if(WIN32)
-        list(REMOVE_ITEM CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES gfortran quadmath)
-        foreach(_win_lib libgfortran.a libquadmath.a libwinpthread.a)
-            execute_process(
-                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=${_win_lib}
-                OUTPUT_VARIABLE _win_lib_path
-                OUTPUT_STRIP_TRAILING_WHITESPACE
-            )
-            if(_win_lib_path AND EXISTS "${_win_lib_path}" AND NOT _win_lib_path STREQUAL "${_win_lib}")
-                target_link_libraries(CalculiX PRIVATE "${_win_lib_path}")
-            endif()
-        endforeach()
-        if(CCX_USE_OPENMP)
-            execute_process(
-                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=libgomp.a
-                OUTPUT_VARIABLE _win_gomp_a
-                OUTPUT_STRIP_TRAILING_WHITESPACE
-            )
-            if(_win_gomp_a AND EXISTS "${_win_gomp_a}")
-                target_link_libraries(CalculiX PRIVATE "${_win_gomp_a}")
-            endif()
-        endif()
         target_link_options(CalculiX PRIVATE -static -static-libgcc -static-libgfortran -static-libquadmath -static-libstdc++)
     elseif(APPLE)
         set_target_properties(CalculiX PROPERTIES LINKER_LANGUAGE C)
@@ -971,27 +961,6 @@ if(CCX_STATIC_LIBS)
         endif()
         target_link_libraries(CalculiX PRIVATE -lm)
     else()
-        list(REMOVE_ITEM CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES gfortran quadmath)
-        foreach(_lnx_lib libgfortran.a libquadmath.a)
-            execute_process(
-                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=${_lnx_lib}
-                OUTPUT_VARIABLE _lnx_lib_path
-                OUTPUT_STRIP_TRAILING_WHITESPACE
-            )
-            if(_lnx_lib_path AND EXISTS "${_lnx_lib_path}" AND NOT _lnx_lib_path STREQUAL "${_lnx_lib}")
-                target_link_libraries(CalculiX PRIVATE "${_lnx_lib_path}")
-            endif()
-        endforeach()
-        if(CCX_USE_OPENMP)
-            execute_process(
-                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=libgomp.a
-                OUTPUT_VARIABLE _gomp_a_path
-                OUTPUT_STRIP_TRAILING_WHITESPACE
-            )
-            if(_gomp_a_path AND EXISTS "${_gomp_a_path}")
-                target_link_libraries(CalculiX PRIVATE "${_gomp_a_path}")
-            endif()
-        endif()
         target_link_options(CalculiX PRIVATE -static-libgcc)
         target_link_libraries(CalculiX PRIVATE -lpthread -lm -ldl)
     endif()
