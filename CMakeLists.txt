@@ -41,8 +41,18 @@ option(CCX_INT64       "Use 64-bit integers (-DINTSIZE64)"           OFF)
 option(CCX_SPOOLES_MT  "Build SPOOLES multithreaded (USE_MT). Faster, but with more than one thread its results can differ from run to run" ON)
 option(CCX_NATIVE      "Tune for the build machine's CPU (-march=native / -mcpu=native). The binary may not run on other CPUs; used by install.sh/install.ps1 source builds" OFF)
 option(CCX_SOLVERS_STRICT "Fail configuration if a requested optional solver (MUMPS/PARDISO/SPOOLES) is not found; OFF disables it with a warning" ON)
+option(CCX_STATIC_LIBS "Link solver, math, and compiler runtime libraries statically for standalone release binaries" OFF)
 set(CCX_BLAS "AUTO" CACHE STRING "BLAS/LAPACK backend: AUTO, BLIS, OPENBLAS, MKL, NETLIB")
 set_property(CACHE CCX_BLAS PROPERTY STRINGS AUTO BLIS OPENBLAS MKL NETLIB)
+
+if(CCX_STATIC_LIBS)
+    if(APPLE)
+        set(CMAKE_FIND_LIBRARY_SUFFIXES ".a" ".tbd" ".dylib")
+    else()
+        set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+    endif()
+    message(STATUS "CCX_STATIC_LIBS=ON: preferring static libraries (${CMAKE_FIND_LIBRARY_SUFFIXES})")
+endif()
 
 # -----------------------------------------------------------------------------
 # Compiler Flags
@@ -117,7 +127,11 @@ if(CCX_USE_OPENMP)
         if(EXISTS "/opt/homebrew/opt/libomp")
             set(OpenMP_C_FLAGS "-Xclang -fopenmp -I/opt/homebrew/opt/libomp/include")
             set(OpenMP_C_LIB_NAMES "omp")
-            set(OpenMP_omp_LIBRARY "/opt/homebrew/opt/libomp/lib/libomp.dylib")
+            if(CCX_STATIC_LIBS AND EXISTS "/opt/homebrew/opt/libomp/lib/libomp.a")
+                set(OpenMP_omp_LIBRARY "/opt/homebrew/opt/libomp/lib/libomp.a")
+            else()
+                set(OpenMP_omp_LIBRARY "/opt/homebrew/opt/libomp/lib/libomp.dylib")
+            endif()
             set(OpenMP_C_INCLUDE_DIR "/opt/homebrew/opt/libomp/include")
             find_package(OpenMP)
         endif()
@@ -366,7 +380,7 @@ if(CCX_USE_MUMPS)
 
     find_package(PkgConfig QUIET)
     set(MUMPS_FOUND_VIA_PKG FALSE)
-    if(PKG_CONFIG_FOUND)
+    if(PKG_CONFIG_FOUND AND NOT CCX_STATIC_LIBS)
         pkg_search_module(MUMPS_PKG QUIET mumps mumps-seq mumps_seq dmumps mumps-dso)
         if(MUMPS_PKG_FOUND)
             message(STATUS "Found MUMPS via pkg-config: ${MUMPS_PKG_LIBRARIES}")
@@ -423,8 +437,9 @@ if(CCX_USE_MUMPS)
         find_library(MUMPS_PORD_LIB   NAMES pord_seq pord libpord_seq libpord PATHS ${MUMPS_LIB_PATHS})
         find_library(MUMPS_MPISEQ_LIB NAMES mpiseq_seq mpiseq libmpiseq_seq libmpiseq PATHS ${MUMPS_LIB_PATHS})
         find_library(MUMPS_ESMUMPS_LIB NAMES esmumps_seq esmumps libesmumps_seq libesmumps PATHS ${MUMPS_LIB_PATHS})
-        find_library(MUMPS_SCOTCH_LIB NAMES scotch scotcherr libscotch libscotcherr PATHS ${MUMPS_LIB_PATHS})
-        find_library(MUMPS_METIS_LIB  NAMES metis libmetis PATHS ${MUMPS_LIB_PATHS})
+        find_library(MUMPS_SCOTCH_LIB    NAMES scotch libscotch PATHS ${MUMPS_LIB_PATHS})
+        find_library(MUMPS_SCOTCHERR_LIB NAMES scotcherr libscotcherr PATHS ${MUMPS_LIB_PATHS})
+        find_library(MUMPS_METIS_LIB     NAMES metis libmetis PATHS ${MUMPS_LIB_PATHS})
 
         if(MUMPS_INCLUDE_DIR AND MUMPS_DMUMPS_LIB)
             message(STATUS "Found MUMPS Include: ${MUMPS_INCLUDE_DIR}")
@@ -446,6 +461,19 @@ if(CCX_USE_MUMPS)
             endif()
             if(MUMPS_SCOTCH_LIB)
                 list(APPEND EXTRA_LINK_LIBS ${MUMPS_SCOTCH_LIB})
+                if(MUMPS_SCOTCHERR_LIB)
+                    list(APPEND EXTRA_LINK_LIBS ${MUMPS_SCOTCHERR_LIB})
+                endif()
+                if(CCX_STATIC_LIBS AND NOT WIN32)
+                    find_library(MUMPS_Z_LIB NAMES z)
+                    find_library(MUMPS_BZ2_LIB NAMES bz2)
+                    find_library(MUMPS_LZMA_LIB NAMES lzma)
+                    foreach(_comp_lib MUMPS_Z_LIB MUMPS_BZ2_LIB MUMPS_LZMA_LIB)
+                        if(${_comp_lib})
+                            list(APPEND EXTRA_LINK_LIBS ${${_comp_lib}})
+                        endif()
+                    endforeach()
+                endif()
             endif()
             if(MUMPS_METIS_LIB)
                 list(APPEND EXTRA_LINK_LIBS ${MUMPS_METIS_LIB})
@@ -690,7 +718,7 @@ endif()
 if(CCX_USE_ARPACK)
     add_compile_definitions(ARPACK)
     find_package(PkgConfig QUIET)
-    if(PKG_CONFIG_FOUND)
+    if(PKG_CONFIG_FOUND AND NOT CCX_STATIC_LIBS)
         pkg_check_modules(ARPACK QUIET arpack)
     endif()
 
@@ -701,6 +729,7 @@ if(CCX_USE_ARPACK)
     else()
         find_library(ARPACK_LIB NAMES arpack arpack_LINUX libarpack
             PATHS
+                ${CMAKE_PREFIX_PATH}/lib
                 $ENV{MINGW_PREFIX}/lib
                 $ENV{MSYSTEM_PREFIX}/lib
                 C:/msys64/ucrt64/lib
@@ -860,10 +889,52 @@ if(CCX_USE_SPOOLES AND SPOOLES_INCLUDE_DIR)
     )
 endif()
 
-target_link_libraries(CalculiX_lib PUBLIC ${EXTRA_LINK_LIBS})
+if(CCX_STATIC_LIBS)
+    if(APPLE)
+        target_link_libraries(CalculiX_lib PUBLIC ${EXTRA_LINK_LIBS})
+        if(CCX_USE_OPENMP)
+            target_compile_options(CalculiX_lib PRIVATE
+                $<$<COMPILE_LANGUAGE:C>:-Xclang;-fopenmp;-I/opt/homebrew/opt/libomp/include>
+                $<$<COMPILE_LANGUAGE:Fortran>:-fopenmp>
+            )
+        endif()
+    else()
+        list(REMOVE_ITEM CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES gfortran quadmath gcc_s)
+        if(WIN32)
+            list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES gcc_s)
+        endif()
+        set(_ccx_runtime_static_libs)
+        set(_ccx_runtime_names libgfortran.a libquadmath.a)
+        if(CCX_USE_OPENMP)
+            list(APPEND _ccx_runtime_names libgomp.a)
+        endif()
+        if(WIN32)
+            list(APPEND _ccx_runtime_names libwinpthread.a)
+        endif()
+        foreach(_rt_lib IN LISTS _ccx_runtime_names)
+            execute_process(
+                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=${_rt_lib}
+                OUTPUT_VARIABLE _rt_lib_path
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+            )
+            if(_rt_lib_path AND EXISTS "${_rt_lib_path}" AND NOT _rt_lib_path STREQUAL "${_rt_lib}")
+                list(APPEND _ccx_runtime_static_libs "${_rt_lib_path}")
+            endif()
+        endforeach()
+        target_link_libraries(CalculiX_lib PUBLIC "-Wl,--start-group" ${EXTRA_LINK_LIBS} ${_ccx_runtime_static_libs} "-Wl,--end-group")
+        if(CCX_USE_OPENMP)
+            target_compile_options(CalculiX_lib PRIVATE
+                $<$<COMPILE_LANGUAGE:C>:-fopenmp>
+                $<$<COMPILE_LANGUAGE:Fortran>:-fopenmp>
+            )
+        endif()
+    endif()
+else()
+    target_link_libraries(CalculiX_lib PUBLIC ${EXTRA_LINK_LIBS})
 
-if(CCX_USE_OPENMP)
-    target_link_libraries(CalculiX_lib PUBLIC OpenMP::OpenMP_Fortran OpenMP::OpenMP_C)
+    if(CCX_USE_OPENMP)
+        target_link_libraries(CalculiX_lib PUBLIC OpenMP::OpenMP_Fortran OpenMP::OpenMP_C)
+    endif()
 endif()
 
 # -----------------------------------------------------------------------------
@@ -871,6 +942,32 @@ endif()
 # -----------------------------------------------------------------------------
 add_executable(CalculiX src/CalculiX.c)
 target_link_libraries(CalculiX PRIVATE CalculiX_lib)
+
+if(CCX_STATIC_LIBS)
+    if(WIN32)
+        target_link_options(CalculiX PRIVATE -static -static-libgcc -static-libgfortran -static-libquadmath -static-libstdc++)
+    elseif(APPLE)
+        set_target_properties(CalculiX PROPERTIES LINKER_LANGUAGE C)
+        list(REMOVE_ITEM CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES gfortran quadmath)
+        foreach(_gf_lib libgfortran.a libquadmath.a libgcc.a libemutls_w.a)
+            execute_process(
+                COMMAND ${CMAKE_Fortran_COMPILER} -print-file-name=${_gf_lib}
+                OUTPUT_VARIABLE _gf_lib_path
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+            )
+            if(_gf_lib_path AND EXISTS "${_gf_lib_path}" AND NOT _gf_lib_path STREQUAL "${_gf_lib}")
+                target_link_libraries(CalculiX PRIVATE "${_gf_lib_path}")
+            endif()
+        endforeach()
+        if(CCX_USE_OPENMP AND EXISTS "/opt/homebrew/opt/libomp/lib/libomp.a")
+            target_link_libraries(CalculiX PRIVATE "/opt/homebrew/opt/libomp/lib/libomp.a")
+        endif()
+        target_link_libraries(CalculiX PRIVATE -lm)
+    else()
+        target_link_options(CalculiX PRIVATE -static-libgcc)
+        target_link_libraries(CalculiX PRIVATE -lpthread -lm -ldl)
+    endif()
+endif()
 
 # Alias for modern CLI naming
 add_custom_target(ccx ALL DEPENDS CalculiX)

@@ -279,6 +279,7 @@ jobs:
       # On pull requests github.sha is GitHub's temporary merge commit, which
       # a plain clone cannot fetch; test the PR's head commit instead.
       CCX_TEST_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      CCX_TEST_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
     strategy:
       fail-fast: false
       matrix:
@@ -288,14 +289,14 @@ jobs:
         run: |
           # Download only the script (no checkout), as the README one-liner does.
           mkdir -p "$RUNNER_TEMP/installer" && cd "$RUNNER_TEMP/installer"
-          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ env.CCX_TEST_SHA }}/install.sh" -o install.sh
-          bash install.sh --ref "${{ env.CCX_TEST_SHA }}" --yes --prefix "$HOME/ccx-install"
+          curl -fsSL "https://raw.githubusercontent.com/${{ env.CCX_TEST_REPO }}/${{ env.CCX_TEST_SHA }}/install.sh" -o install.sh
+          CCX_REPO="${{ env.CCX_TEST_REPO }}" bash install.sh --ref "${{ env.CCX_TEST_SHA }}" --yes --prefix "$HOME/ccx-install"
 
       - name: Solve a test deck with the installed ccx and check it against the reference
         run: |
           mkdir -p "$RUNNER_TEMP/check" && cd "$RUNNER_TEMP/check"
           for f in achtel2.inp achtel2.dat.ref datcheck.pl; do
-            curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ env.CCX_TEST_SHA }}/test/$f" -o "$f"
+            curl -fsSL "https://raw.githubusercontent.com/${{ env.CCX_TEST_REPO }}/${{ env.CCX_TEST_SHA }}/test/$f" -o "$f"
           done
           # 'ccx -v' prints the version but always exits with 201
           VERSION=$("$HOME/ccx-install/bin/ccx" -v 2>&1 || true)
@@ -321,6 +322,64 @@ jobs:
           done
           if [ -e "$HOME/.local/share/ccx-multisolver/manifest-stable.txt" ]; then echo "Manifest left behind"; exit 1; fi
 
+
+  ci-summary:
+    name: Verification Summary
+    needs: [macos, linux, windows, installer]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download pass-rate artifacts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: rate-*
+          path: rates
+          merge-multiple: true
+
+      - name: Download non-passing deck lists
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: nonpassing-*
+          path: nonpassing
+          merge-multiple: true
+
+      - name: Write verification summary
+        run: |
+          {
+            echo "## Verification Summary"
+            echo ""
+            echo "| Job Group | Status |"
+            echo "|---|---|"
+            echo "| macOS (Apple Accelerate) | ${{ needs.macos.result }} |"
+            echo "| Linux Matrix | ${{ needs.linux.result }} |"
+            echo "| Windows MSYS2 | ${{ needs.windows.result }} |"
+            echo "| Installer (install.sh) | ${{ needs.installer.result }} |"
+            echo ""
+            echo "### Official Test Suite Pass Rates"
+            echo ""
+            echo "| Configuration | Pass Rate | Non-passing Decks |"
+            echo "|---|---|---|"
+            add_row() {
+              local label="$1" rate_file="$2" np_file="$3"
+              local rate="N/A" np="N/A"
+              if [ -s "rates/$rate_file" ]; then
+                rate="$(tr -d '[:space:]' < "rates/$rate_file")"
+              fi
+              if [ -f "nonpassing/$np_file" ]; then
+                np="$(grep -cvE '^[[:space:]]*(#|$)' "nonpassing/$np_file" || true)"
+              fi
+              echo "| $label | $rate | $np |"
+            }
+            add_row "macOS (Apple Accelerate)" "ACCELERATE.txt" "nonpassing-macos-accelerate.txt"
+            add_row "Linux x64 (MUMPS 5.x)" "ubuntu-24.04-mumps.txt" "nonpassing-ubuntu-24.04-mumps.txt"
+            add_row "Linux x64 (Intel oneMKL PARDISO)" "ubuntu-24.04-pardiso.txt" "nonpassing-ubuntu-24.04-pardiso.txt"
+            add_row "Linux x64 (SPOOLES 2.2)" "ubuntu-24.04-spooles.txt" "nonpassing-ubuntu-24.04-spooles.txt"
+            add_row "Linux ARM64 (MUMPS 5.x)" "ubuntu-24.04-arm-mumps.txt" "nonpassing-ubuntu-24.04-arm-mumps.txt"
+            add_row "Linux ARM64 (SPOOLES 2.2)" "ubuntu-24.04-arm-spooles.txt" "nonpassing-ubuntu-24.04-arm-spooles.txt"
+            add_row "Windows MSYS2 (MUMPS 5.x)" "windows-mumps.txt" "nonpassing-windows-mumps.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   update-badges:
     name: Update Gist Badges

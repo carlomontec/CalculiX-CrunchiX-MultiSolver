@@ -1,0 +1,387 @@
+name: Release Prebuilt Binaries
+
+on:
+  push:
+    tags:
+      - 'v*-multisolver-*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional GitHub release tag (e.g. v2.24-multisolver-0.2). Leave empty to build and upload workflow artifacts only.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # 1. Windows x86_64 (MSYS2 UCRT64) - Single-file ccx.exe (MUMPS + OpenBLAS)
+  # ============================================================================
+  build-windows:
+    name: Build Windows (x86_64)
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 (UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-openblas
+            mingw-w64-ucrt-x86_64-arpack
+            mingw-w64-ucrt-x86_64-mumps
+            mingw-w64-ucrt-x86_64-metis
+            mingw-w64-ucrt-x86_64-scotch
+            mingw-w64-ucrt-x86_64-pkgconf
+
+      - name: Configure and build CalculiX (static)
+        shell: msys2 {0}
+        run: |
+          cmake -B build_release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="/ucrt64" \
+            -DCCX_STATIC_LIBS=ON \
+            -DCCX_NATIVE=OFF \
+            -DCCX_BLAS=OPENBLAS \
+            -DCCX_USE_MUMPS=ON \
+            -DCCX_USE_PARDISO=OFF \
+            -DCCX_USE_SPOOLES=OFF \
+            -DCCX_USE_ACCELERATE=OFF \
+            -DCCX_USE_ARPACK=ON
+          cmake --build build_release -j
+
+      - name: Stage single-file ccx.exe and verify zero UCRT64 DLL dependencies
+        shell: msys2 {0}
+        run: |
+          set -e
+          STAGE="dist/ccx-windows-x86_64"
+          mkdir -p "$STAGE"
+          cp build_release/CalculiX.exe "$STAGE/ccx.exe"
+          cp build_release/ccx_solvers.txt "dist/ccx-windows-x86_64.solvers.txt"
+
+          echo "=== DLL Dependencies ==="
+          objdump -p "$STAGE/ccx.exe" | sed -n 's/^[[:space:]]*DLL Name:[[:space:]]*//p' | tr -d '\r' | tee /tmp/win_dlls.txt
+
+          while IFS= read -r dll; do
+            [ -n "$dll" ] || continue
+            if [ -f "/ucrt64/bin/$dll" ]; then
+              echo "ERROR: Unexpected MSYS2/UCRT64 DLL dependency: $dll"
+              exit 1
+            fi
+          done < /tmp/win_dlls.txt
+
+      - name: Smoke test single-file ccx.exe without MSYS2 in PATH
+        shell: pwsh
+        run: |
+          $stage = Join-Path $PWD "dist\ccx-windows-x86_64"
+          $ccx = Join-Path $stage "ccx.exe"
+
+          # Strip any MSYS2 directories from PATH to verify standalone execution
+          $cleanPath = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch 'msys' }) -join ';'
+          $env:PATH = $cleanPath
+
+          $verOut = (& $ccx -v 2>&1 | Out-String)
+          Write-Host $verOut
+          if ($verOut -notmatch 'MUMPS') {
+            Write-Error "Expected MUMPS in 'ccx -v' output."
+            exit 1
+          }
+
+          $tmp = Join-Path $env:RUNNER_TEMP "ccx_smoke"
+          New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+          Copy-Item "test\achtel2.inp" -Destination $tmp
+          Push-Location $tmp
+          try {
+            & $ccx achtel2 | Tee-Object -Variable runLog
+            if (($runLog | Out-String) -notmatch 'Job finished') {
+              Write-Error "Smoke test did not finish cleanly."
+              exit 1
+            }
+            if (-not (Test-Path "achtel2.dat") -or (Get-Item "achtel2.dat").Length -eq 0) {
+              Write-Error "achtel2.dat is missing or empty."
+              exit 1
+            }
+          } finally {
+            Pop-Location
+          }
+
+      - name: Package zip archive
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist\ccx-windows-x86_64\*" -DestinationPath "dist\ccx-windows-x86_64.zip" -Force
+
+      - name: Upload Windows release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-x86_64
+          path: |
+            dist/ccx-windows-x86_64.zip
+            dist/ccx-windows-x86_64.solvers.txt
+
+  # ============================================================================
+  # 2. Linux (x86_64 & ARM64) - Single-file ccx (MUMPS + OpenBLAS + ARPACK)
+  # ============================================================================
+  build-linux:
+    name: Build Linux (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x86_64
+          - os: ubuntu-24.04-arm
+            platform: linux-arm64
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential gfortran cmake ninja-build \
+            libarpack2-dev libopenblas-dev liblapack-dev \
+            libmumps-seq-dev libscotch-dev libmetis-dev \
+            libz-dev libbz2-dev liblzma-dev
+
+      - name: Configure and build CalculiX (static libs)
+        run: |
+          cmake -B build_release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCCX_STATIC_LIBS=ON \
+            -DCCX_NATIVE=OFF \
+            -DCCX_BLAS=OPENBLAS \
+            -DCCX_USE_MUMPS=ON \
+            -DCCX_USE_PARDISO=OFF \
+            -DCCX_USE_SPOOLES=OFF \
+            -DCCX_USE_ACCELERATE=OFF \
+            -DCCX_USE_ARPACK=ON
+          cmake --build build_release -j$(nproc)
+
+      - name: Stage single-file ccx and verify only core system libs are linked
+        run: |
+          set -e
+          PLATFORM="${{ matrix.platform }}"
+          STAGE="dist/ccx-${PLATFORM}"
+          mkdir -p "$STAGE"
+          cp build_release/CalculiX "$STAGE/ccx"
+          chmod 755 "$STAGE/ccx"
+          cp build_release/ccx_solvers.txt "dist/ccx-${PLATFORM}.solvers.txt"
+
+          echo "=== ldd check ==="
+          ldd "$STAGE/ccx" | tee /tmp/linux_ldd.txt
+          while IFS= read -r line; do
+            case "$line" in
+              *" => /"*|*"ld-linux"*)
+                soname=$(echo "$line" | awk '{print $1}')
+                case "$soname" in
+                  linux-vdso*|*/ld-linux*|ld-linux*|libc.so.*|libm.so.*|libmvec.so.*|libpthread.so.*|libdl.so.*|librt.so.*|libresolv.so.*|libgcc_s.so.*)
+                    continue
+                    ;;
+                  *)
+                    echo "ERROR: Unexpected non-core dynamic library dependency: $line"
+                    exit 1
+                    ;;
+                esac
+                ;;
+            esac
+          done < /tmp/linux_ldd.txt
+
+      - name: Smoke test single-file binary
+        run: |
+          set -e
+          PLATFORM="${{ matrix.platform }}"
+          CCX="$PWD/dist/ccx-${PLATFORM}/ccx"
+
+          VER=$("$CCX" -v 2>&1 || true)
+          echo "$VER"
+          echo "$VER" | grep -q "MUMPS"
+
+          TMP="$RUNNER_TEMP/ccx_smoke"
+          mkdir -p "$TMP"
+          cp test/achtel2.inp "$TMP/"
+          (
+            cd "$TMP"
+            "$CCX" achtel2 | tee run.log
+            grep -q "Job finished" run.log
+            test -s achtel2.dat
+          )
+
+      - name: Package tar.gz archive
+        run: |
+          tar -C dist -czf "dist/ccx-${{ matrix.platform }}.tar.gz" "ccx-${{ matrix.platform }}"
+
+      - name: Upload Linux release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: |
+            dist/ccx-${{ matrix.platform }}.tar.gz
+            dist/ccx-${{ matrix.platform }}.solvers.txt
+
+  # ============================================================================
+  # 3. macOS (Apple Silicon arm64) - Single-file ccx (Apple Accelerate + ARPACK)
+  # ============================================================================
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          brew update
+          brew install gcc cmake ninja libomp
+
+      - name: Build static arpack-ng (no MPI)
+        run: |
+          set -e
+          ARPACK_VER="3.9.1"
+          mkdir -p "$RUNNER_TEMP/arpack-src" "$RUNNER_TEMP/arpack-static"
+          curl -fsSL "https://github.com/opencollab/arpack-ng/archive/refs/tags/${ARPACK_VER}.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/arpack-src" --strip-components=1
+          cmake -S "$RUNNER_TEMP/arpack-src" -B "$RUNNER_TEMP/arpack-build" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/arpack-static" \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DMPI=OFF \
+            -DICB=OFF \
+            -DEXAMPLES=OFF \
+            -DTESTS=OFF \
+            -DBLAS_LIBRARIES="-framework Accelerate" \
+            -DLAPACK_LIBRARIES="-framework Accelerate"
+          cmake --build "$RUNNER_TEMP/arpack-build" -j$(sysctl -n hw.ncpu)
+          cmake --install "$RUNNER_TEMP/arpack-build"
+
+      - name: Configure and build CalculiX (static libs)
+        run: |
+          cmake -B build_release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/arpack-static" \
+            -DCCX_STATIC_LIBS=ON \
+            -DCCX_NATIVE=OFF \
+            -DCCX_USE_ACCELERATE=ON \
+            -DCCX_USE_MUMPS=OFF \
+            -DCCX_USE_SPOOLES=OFF \
+            -DCCX_USE_PARDISO=OFF \
+            -DCCX_USE_ARPACK=ON
+          cmake --build build_release -j$(sysctl -n hw.ncpu)
+
+      - name: Stage single-file ccx, sign, and verify zero external dylibs
+        run: |
+          set -e
+          STAGE="dist/ccx-macos-arm64"
+          mkdir -p "$STAGE"
+          cp build_release/CalculiX "$STAGE/ccx"
+          chmod 755 "$STAGE/ccx"
+          codesign --force --sign - "$STAGE/ccx"
+          cp build_release/ccx_solvers.txt "dist/ccx-macos-arm64.solvers.txt"
+
+          echo "=== otool -L check ==="
+          otool -L "$STAGE/ccx"
+          if otool -L "$STAGE/ccx" | tail -n +2 | awk '{print $1}' | grep -qvE '^(/System/|/usr/lib/)'; then
+            echo "ERROR: Unexpected non-system dylib dependency in $STAGE/ccx"
+            exit 1
+          fi
+
+      - name: Smoke test single-file binary
+        run: |
+          set -e
+          CCX="$PWD/dist/ccx-macos-arm64/ccx"
+
+          VER=$("$CCX" -v 2>&1 || true)
+          echo "$VER"
+          echo "$VER" | grep -q "ACCELERATE"
+
+          TMP="$RUNNER_TEMP/ccx_smoke"
+          mkdir -p "$TMP"
+          cp test/achtel2.inp "$TMP/"
+          (
+            cd "$TMP"
+            "$CCX" achtel2 | tee run.log
+            grep -q "Job finished" run.log
+            test -s achtel2.dat
+          )
+
+      - name: Package tar.gz archive
+        run: |
+          tar -C dist -czf "dist/ccx-macos-arm64.tar.gz" "ccx-macos-arm64"
+
+      - name: Upload macOS release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-arm64
+          path: |
+            dist/ccx-macos-arm64.tar.gz
+            dist/ccx-macos-arm64.solvers.txt
+
+  # ============================================================================
+  # 4. Generate SHA256SUMS.txt & Publish to GitHub Release
+  # ============================================================================
+  publish:
+    name: Package SHA256SUMS & Publish Release
+    needs: [build-windows, build-linux, build-macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum ccx-*.tar.gz ccx-*.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload combined release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ccx-release-bundle
+          path: release-assets/*
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -e
+          if [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          else
+            TAG="$INPUT_TAG"
+          fi
+
+          if [ -z "$TAG" ]; then
+            echo "No release tag specified (workflow_dispatch without release_tag); skipping GitHub Release upload."
+            exit 0
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Uploading assets to existing release $TAG..."
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            echo "Creating release $TAG and uploading assets..."
+            gh release create "$TAG" release-assets/* --generate-notes
+          fi
