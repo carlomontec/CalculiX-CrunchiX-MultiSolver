@@ -30,7 +30,7 @@
 
 set -Eeo pipefail
 
-REPO="carlomontec/CalculiX-CrunchiX-MultiSolver"
+REPO="${CCX_REPO:-carlomontec/CalculiX-CrunchiX-MultiSolver}"
 GITHUB_REPO_URL="https://github.com/${REPO}.git"
 GITHUB_API_URL="https://api.github.com/repos/${REPO}"
 RELEASE_TAG_PATTERN='v*-multisolver-*'
@@ -741,7 +741,7 @@ fetch_source() {
     SOURCE_DIR="${CACHE_DIR}/src"
     BUILD_DIR="${CACHE_DIR}/build-${channel}"
     mkdir -p "$CACHE_DIR"
-    if [ -d "${SOURCE_DIR}/.git" ] && git -C "${SOURCE_DIR}" remote get-url origin &>/dev/null; then
+    if [ -d "${SOURCE_DIR}/.git" ] && [ "$(git -C "${SOURCE_DIR}" remote get-url origin 2>/dev/null || true)" = "${GITHUB_REPO_URL}" ]; then
         info "Updating cached source in ${SOURCE_DIR}..."
         if ! git -C "${SOURCE_DIR}" fetch --tags --force --prune origin; then
             warn "Fetching into the cache failed; cloning again."
