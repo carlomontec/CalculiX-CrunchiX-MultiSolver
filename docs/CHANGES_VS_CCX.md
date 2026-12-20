@@ -120,6 +120,9 @@ Upstream CCX contained hardcoded calls to SPOOLES within its solving routines, w
   - Automatically converts CCX column-compressed storage (CCS) into MUMPS 1-based coordinate triplet format (`irn`, `jcn`, `a`).
   - Supports both symmetric (`SYM=2`, positive definite / indefinite) and unsymmetric (`SYM=0`) matrices.
   - Respects `OMP_NUM_THREADS` and `CCX_NPROC_EQUATION_SOLVER`.
+  - Out-of-core factorization is opt-in via `CCX_MUMPS_OUT_OF_CORE=1` (sets MUMPS `ICNTL(22)=1`); the default remains in-core. MUMPS writes factor data to disk when enabled, so ensure the run directory's drive has sufficient free space. Set the variable to `0` or leave it unset to use in-core factorization.
+  - A MUMPS `INFOG(1) = -13` workspace-allocation error prints a hint to retry with `CCX_MUMPS_OUT_OF_CORE=1`; this is an option to try, not a diagnosis of the underlying resource limit.
+  - Cross-step reuse of an unchanged MUMPS numeric factorization is opt-in via `CCX_MUMPS_REUSE_FACTOR=1`; the default is off. When enabled, CalculiX retains the MUMPS factors plus an in-memory snapshot of the assembled matrix between steps and skips symbolic and numerical factorization when the complete assembled matrix and its pattern are byte-for-byte unchanged (for example, multiple linear load cases with identical stiffness). This can speed up multi-step linear runs but uses extra memory; leave the variable unset or set it to `0` to keep the previous behavior of releasing MUMPS resources after every solve.
   - On Linux, links cleanly against `libmumps-seq-dev` (bundled with `mpiseq` stubs), avoiding MPI daemon prerequisites while delivering multi-threaded OpenMP factorization.
 - **Card Selection**: `*STATIC, SOLVER=MUMPS` or `*FREQUENCY, SOLVER=MUMPS`.
 

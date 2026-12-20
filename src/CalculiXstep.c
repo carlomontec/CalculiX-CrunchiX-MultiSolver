@@ -26,6 +26,9 @@
 #include <locale.h>
 #include "CalculiX.h"
 #include "json_export.h"
+#ifdef MUMPS
+#include "mumps.h"
+#endif
 
 #ifndef CCX_EDITION
 #define CCX_EDITION "v2.24-multisolver-0.2"
@@ -2034,6 +2037,14 @@ void CalculiXstep(int argc,char argv[][133],ITG **nelemloadp,double **xloadp,
     *nelemloadp=nelemload;*xloadp=xload;*sideloadp=sideload,*voldp=vold;
     *ikbounp=ikboun;*ilbounp=ilboun;*xbounp=xboun;*cop=co;*ipkonp=ipkon;
     *konp=kon;*lakonp=lakon;*veoldp=veold;*accoldp=accold;*filabp=filab;
+#ifdef MUMPS
+    /* CalculiXstep documents one final call after inputsteps; that call
+       consumes the final step and is the API lifecycle cleanup boundary. */
+    if(istep >= *inputsteps){
+      ITG mumps_cleanup_symmetry = 0, mumps_cleanup_format = 0;
+      mumps_cleanup(&neq[0],&mumps_cleanup_symmetry,&mumps_cleanup_format);
+    }
+#endif
     return;
 
     // end change DLR

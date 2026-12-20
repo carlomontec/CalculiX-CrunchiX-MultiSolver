@@ -20,6 +20,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 #include "CalculiX.h"
 #include "mumps.h"
 #include "json_export.h"
@@ -50,9 +51,51 @@ static ITG mumps_prev_sym = -1;
 static ITG mumps_prev_inputformat = -1;
 static ITG mumps_prev_nzs = -1;
 static uint64_t mumps_prev_pattern = 0;
+static MUMPS_INT *mumps_prev_irn = NULL;
+static MUMPS_INT *mumps_prev_jcn = NULL;
+static double *mumps_prev_a = NULL;
+static ITG mumps_prev_matrix_valid = 0;
+static MUMPS_INT8 mumps_snapshot_nnz = 0;
+static ITG mumps_snapshot_neq = 0;
+static ITG mumps_snapshot_sym = -1;
+static ITG mumps_snapshot_inputformat = -1;
+static ITG mumps_snapshot_nzs = -1;
+static uint64_t mumps_snapshot_pattern = 0;
+
+static ITG mumps_reuse_factor_enabled(void){
+  char *env = getenv("CCX_MUMPS_REUSE_FACTOR");
+  return (env && atoi(env) != 0) ? 1 : 0;
+}
+
+static void mumps_free_snapshot(void){
+  if(mumps_prev_irn){ SFREE(mumps_prev_irn); mumps_prev_irn = NULL; }
+  if(mumps_prev_jcn){ SFREE(mumps_prev_jcn); mumps_prev_jcn = NULL; }
+  if(mumps_prev_a){ SFREE(mumps_prev_a); mumps_prev_a = NULL; }
+  mumps_prev_matrix_valid = 0;
+  mumps_snapshot_nnz = 0;
+  mumps_snapshot_neq = 0;
+  mumps_snapshot_sym = -1;
+  mumps_snapshot_inputformat = -1;
+  mumps_snapshot_nzs = -1;
+  mumps_snapshot_pattern = 0;
+}
+
+static void mumps_print_ooc_hint(int error_code){
+  if(error_code == -13){
+    if(id.icntl[21] != 1){
+      printf(" *HINT: MUMPS could not allocate workspace. You can try out-of-core mode\n"
+             "        with CCX_MUMPS_OUT_OF_CORE=1; this uses disk space for factor data.\n");
+    }else{
+      printf(" *INFO: Out-of-core mode was already enabled. MUMPS still could not allocate\n"
+             "        workspace; this error does not identify whether RAM, disk, or another\n"
+             "        system allocation limit caused the failure.\n");
+    }
+  }
+}
 
 void mumps_cleanup(ITG *neq, ITG *symmetryflag, ITG *inputformat){
   if(mumps_initialized){
+    printf(" Releasing retained MUMPS factors and workspace\n");
     id.job = -2; /* End / Release all internal MUMPS memory */
     dmumps_c(&id);
     mumps_initialized = 0;
@@ -67,6 +110,7 @@ void mumps_cleanup(ITG *neq, ITG *symmetryflag, ITG *inputformat){
   if(id.irn){ SFREE(id.irn); id.irn = NULL; }
   if(id.jcn){ SFREE(id.jcn); id.jcn = NULL; }
   if(id.a)  { SFREE(id.a);   id.a = NULL; }
+  mumps_free_snapshot();
 }
 
 void mumps_factor(double *ad, double *au, double *adb, double *aub,
@@ -75,12 +119,18 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
                   ITG *jq, ITG *nzs3){
 
   ITG i, j, l;
-  MUMPS_INT8 k, nnz = 0;
+  MUMPS_INT8 k, nnz = 0, assembled_nnz = 0;
   char *env;
   ITG nthread = 1;
   ITG target_sym = (*symmetryflag == 0) ? 2 : 0;
+  ITG reuse_requested = mumps_reuse_factor_enabled();
+  ITG matrix_unchanged = 0;
 
   if(*neq == 0) return;
+
+  if(!reuse_requested){
+    mumps_free_snapshot();
+  }
 
   /* Signature of the sparsity pattern (FNV-1a over icol and irow). Symbolic
      analysis is only valid for the sparsity pattern and inputformat it was
@@ -149,6 +199,12 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     id.icntl[7] = getenv("CCX_MUMPS_ICNTL8") ? atoi(getenv("CCX_MUMPS_ICNTL8")) : 0;
     id.icntl[13] = 80; /* ICNTL(14): 80% memory increase for dynamic pivoting */
     id.icntl[15] = getenv("CCX_MUMPS_ICNTL16") ? atoi(getenv("CCX_MUMPS_ICNTL16")) : (MUMPS_INT)nthread;
+    /* Out-of-core factorization is opt-in (ICNTL(22) = 1, Fortran index 21 in C) */
+    id.icntl[21] = (getenv("CCX_MUMPS_OUT_OF_CORE") &&
+                    atoi(getenv("CCX_MUMPS_OUT_OF_CORE")) != 0) ? 1 : 0;
+    if(id.icntl[21] == 1){
+      printf(" MUMPS out-of-core factorization enabled (ICNTL(22)=1)\n");
+    }
     /* Enable null pivot detection (ICNTL(24) = 1) */
     id.icntl[23] = 1;
 
@@ -274,37 +330,81 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
       }
     }
   }
+  assembled_nnz = id.nnz;
 
-  /* 5. Symbolic Analysis (JOB = 1) - only needed on first call or when sparsity changes */
+  /* Reuse the retained numeric factorization only when reuse is enabled and
+     the complete assembled coordinate matrix and its pattern metadata are
+     unchanged since the previous numerical factorization. */
+  if(reuse_requested && mumps_initialized && mumps_analyzed &&
+     mumps_prev_matrix_valid &&
+     mumps_snapshot_nnz == assembled_nnz &&
+     mumps_snapshot_neq == *neq && mumps_snapshot_sym == target_sym &&
+     mumps_snapshot_inputformat == *inputformat &&
+     mumps_snapshot_nzs == *nzs &&
+     mumps_snapshot_pattern == pattern &&
+     mumps_prev_irn && mumps_prev_jcn && mumps_prev_a &&
+     memcmp(mumps_prev_irn,id.irn,(size_t)assembled_nnz*sizeof(MUMPS_INT)) == 0 &&
+     memcmp(mumps_prev_jcn,id.jcn,(size_t)assembled_nnz*sizeof(MUMPS_INT)) == 0 &&
+     memcmp(mumps_prev_a,id.a,(size_t)assembled_nnz*sizeof(double)) == 0){
+    matrix_unchanged = 1;
+    printf(" Reusing MUMPS numeric factorization (assembled matrix unchanged)\n");
+  }else if(reuse_requested && mumps_prev_matrix_valid){
+    printf(" MUMPS matrix changed; numeric factorization required\n");
+  }
+
+  /* 6. Symbolic Analysis (JOB = 1) - only needed on first call or when sparsity changes */
   if(!mumps_analyzed){
     id.job = 1;
     dmumps_c(&id);
     if(id.infog[0] < 0){
       printf(" *ERROR in MUMPS analysis phase: INFOG(1) = %d, INFOG(2) = %d\n",
              (int)id.infog[0], (int)id.infog[1]);
+      mumps_print_ooc_hint((int)id.infog[0]);
       fflush(stdout);
+      mumps_cleanup(neq, symmetryflag, inputformat);
       FORTRAN(stop,());
     }
     mumps_analyzed = 1;
   }
 
-  /* 6. Numerical Factorization (JOB = 2) with automatic ICNTL(14) retry on -8/-9 */
-  id.job = 2;
-  dmumps_c(&id);
-  while((id.infog[0] == -8 || id.infog[0] == -9) && id.icntl[13] < 400){
-    MUMPS_INT next_icntl14 = id.icntl[13] * 2;
-    if(next_icntl14 > 400) next_icntl14 = 400;
-    printf(" *INFO in MUMPS factorization: INFOG(1) = %d, increasing ICNTL(14) from %d to %d and retrying\n",
-           (int)id.infog[0], (int)id.icntl[13], (int)next_icntl14);
-    id.icntl[13] = next_icntl14;
+  /* 7. Numerical Factorization (JOB = 2) with automatic ICNTL(14) retry on -8/-9.
+     Skipped only for an exact matrix match when factor reuse is enabled. */
+  if(!matrix_unchanged){
     id.job = 2;
     dmumps_c(&id);
-  }
-  if(id.infog[0] < 0){
-    printf(" *ERROR in MUMPS factorization phase: INFOG(1) = %d, INFOG(2) = %d\n",
-           (int)id.infog[0], (int)id.infog[1]);
-    fflush(stdout);
-    FORTRAN(stop,());
+    while((id.infog[0] == -8 || id.infog[0] == -9) && id.icntl[13] < 400){
+      MUMPS_INT next_icntl14 = id.icntl[13] * 2;
+      if(next_icntl14 > 400) next_icntl14 = 400;
+      printf(" *INFO in MUMPS factorization: INFOG(1) = %d, increasing ICNTL(14) from %d to %d and retrying\n",
+             (int)id.infog[0], (int)id.icntl[13], (int)next_icntl14);
+      id.icntl[13] = next_icntl14;
+      id.job = 2;
+      dmumps_c(&id);
+    }
+    if(id.infog[0] < 0){
+      printf(" *ERROR in MUMPS factorization phase: INFOG(1) = %d, INFOG(2) = %d\n",
+             (int)id.infog[0], (int)id.infog[1]);
+      mumps_print_ooc_hint((int)id.infog[0]);
+      fflush(stdout);
+      mumps_cleanup(neq, symmetryflag, inputformat);
+      FORTRAN(stop,());
+    }
+    if(reuse_requested){
+      mumps_free_snapshot();
+      NNEW(mumps_prev_irn, MUMPS_INT, (size_t)assembled_nnz);
+      NNEW(mumps_prev_jcn, MUMPS_INT, (size_t)assembled_nnz);
+      NNEW(mumps_prev_a, double, (size_t)assembled_nnz);
+      memcpy(mumps_prev_irn,id.irn,(size_t)assembled_nnz*sizeof(MUMPS_INT));
+      memcpy(mumps_prev_jcn,id.jcn,(size_t)assembled_nnz*sizeof(MUMPS_INT));
+      memcpy(mumps_prev_a,id.a,(size_t)assembled_nnz*sizeof(double));
+      mumps_prev_matrix_valid = 1;
+      mumps_snapshot_nnz = assembled_nnz;
+      mumps_snapshot_neq = *neq;
+      mumps_snapshot_sym = target_sym;
+      mumps_snapshot_inputformat = *inputformat;
+      mumps_snapshot_nzs = *nzs;
+      mumps_snapshot_pattern = pattern;
+    }
   }
 }
 
@@ -325,7 +425,9 @@ void mumps_solve(double *b, ITG *neq, ITG *symmetryflag, ITG *inputformat, ITG *
   if(id.infog[0] < 0){
     printf(" *ERROR in MUMPS solve phase: INFOG(1) = %d, INFOG(2) = %d\n",
            (int)id.infog[0], (int)id.infog[1]);
+    mumps_print_ooc_hint((int)id.infog[0]);
     fflush(stdout);
+    mumps_cleanup(neq, symmetryflag, inputformat);
     FORTRAN(stop,());
   }
 }
@@ -342,7 +444,9 @@ void mumps_main(double *ad, double *au, double *adb, double *aub,
 
   mumps_solve(b, neq, symmetryflag, inputformat, nrhs);
 
-  mumps_cleanup(neq, symmetryflag, inputformat);
+  if(!mumps_reuse_factor_enabled()){
+    mumps_cleanup(neq, symmetryflag, inputformat);
+  }
 }
 
 #endif
