@@ -51,6 +51,19 @@ static ITG mumps_prev_inputformat = -1;
 static ITG mumps_prev_nzs = -1;
 static uint64_t mumps_prev_pattern = 0;
 
+static void mumps_print_ooc_hint(int error_code){
+  if(error_code == -13){
+    if(id.icntl[21] != 1){
+      printf(" *HINT: MUMPS could not allocate workspace. You can try out-of-core mode\n"
+             "        with CCX_MUMPS_OUT_OF_CORE=1; this uses disk space for factor data.\n");
+    }else{
+      printf(" *INFO: Out-of-core mode was already enabled. MUMPS still could not allocate\n"
+             "        workspace; this error does not identify whether RAM, disk, or another\n"
+             "        system allocation limit caused the failure.\n");
+    }
+  }
+}
+
 void mumps_cleanup(ITG *neq, ITG *symmetryflag, ITG *inputformat){
   if(mumps_initialized){
     id.job = -2; /* End / Release all internal MUMPS memory */
@@ -149,6 +162,12 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     id.icntl[7] = getenv("CCX_MUMPS_ICNTL8") ? atoi(getenv("CCX_MUMPS_ICNTL8")) : 0;
     id.icntl[13] = 80; /* ICNTL(14): 80% memory increase for dynamic pivoting */
     id.icntl[15] = getenv("CCX_MUMPS_ICNTL16") ? atoi(getenv("CCX_MUMPS_ICNTL16")) : (MUMPS_INT)nthread;
+    /* Out-of-core factorization is opt-in (ICNTL(22) = 1, Fortran index 21 in C) */
+    id.icntl[21] = (getenv("CCX_MUMPS_OUT_OF_CORE") &&
+                    atoi(getenv("CCX_MUMPS_OUT_OF_CORE")) != 0) ? 1 : 0;
+    if(id.icntl[21] == 1){
+      printf(" MUMPS out-of-core factorization enabled (ICNTL(22)=1)\n");
+    }
     /* Enable null pivot detection (ICNTL(24) = 1) */
     id.icntl[23] = 1;
 
@@ -282,6 +301,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
     if(id.infog[0] < 0){
       printf(" *ERROR in MUMPS analysis phase: INFOG(1) = %d, INFOG(2) = %d\n",
              (int)id.infog[0], (int)id.infog[1]);
+      mumps_print_ooc_hint((int)id.infog[0]);
       fflush(stdout);
       FORTRAN(stop,());
     }
@@ -303,6 +323,7 @@ void mumps_factor(double *ad, double *au, double *adb, double *aub,
   if(id.infog[0] < 0){
     printf(" *ERROR in MUMPS factorization phase: INFOG(1) = %d, INFOG(2) = %d\n",
            (int)id.infog[0], (int)id.infog[1]);
+    mumps_print_ooc_hint((int)id.infog[0]);
     fflush(stdout);
     FORTRAN(stop,());
   }
@@ -325,6 +346,7 @@ void mumps_solve(double *b, ITG *neq, ITG *symmetryflag, ITG *inputformat, ITG *
   if(id.infog[0] < 0){
     printf(" *ERROR in MUMPS solve phase: INFOG(1) = %d, INFOG(2) = %d\n",
            (int)id.infog[0], (int)id.infog[1]);
+    mumps_print_ooc_hint((int)id.infog[0]);
     fflush(stdout);
     FORTRAN(stop,());
   }
