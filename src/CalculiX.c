@@ -26,6 +26,9 @@
 #include <locale.h>
 #include "CalculiX.h"
 #include "json_export.h"
+#ifdef MUMPS
+#include "mumps.h"
+#endif
 
 #ifndef CCX_EDITION
 #define CCX_EDITION "v2.24-multisolver-0.2"
@@ -1977,6 +1980,13 @@ int main(int argc,char *argv[])
     } 
 	  
   }
+
+#ifdef MUMPS
+  {
+    ITG mumps_cleanup_symmetry = 0, mumps_cleanup_format = 0;
+    mumps_cleanup(&neq[0],&mumps_cleanup_symmetry,&mumps_cleanup_format);
+  }
+#endif
 
   FORTRAN(closefile,());
 
