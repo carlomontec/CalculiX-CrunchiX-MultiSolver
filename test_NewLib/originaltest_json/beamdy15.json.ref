@@ -107,7 +107,7 @@
         {
           "increment_number": 10,
           "step_time": 1.1333007812e-05,
-          "total_time": 0.0,
+          "total_time": 1.1333007812e-05,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -133,7 +133,7 @@
         {
           "increment_number": 20,
           "step_time": 0.0001,
-          "total_time": 0.0,
+          "total_time": 0.0001,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",

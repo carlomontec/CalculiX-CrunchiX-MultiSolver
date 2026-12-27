@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 4.4095209643e-08,
-          "total_time": 0.0,
+          "total_time": 4.4095209643e-08,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -50,7 +50,7 @@
         {
           "increment_number": 2,
           "step_time": 8.8190419286e-08,
-          "total_time": 0.0,
+          "total_time": 8.8190419286e-08,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -76,7 +76,7 @@
         {
           "increment_number": 3,
           "step_time": 1.3228562893e-07,
-          "total_time": 0.0,
+          "total_time": 1.3228562893e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -102,7 +102,7 @@
         {
           "increment_number": 4,
           "step_time": 1.7638083857e-07,
-          "total_time": 0.0,
+          "total_time": 1.7638083857e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -128,7 +128,7 @@
         {
           "increment_number": 5,
           "step_time": 2.2047604821e-07,
-          "total_time": 0.0,
+          "total_time": 2.2047604821e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -154,7 +154,7 @@
         {
           "increment_number": 6,
           "step_time": 2.6457125786e-07,
-          "total_time": 0.0,
+          "total_time": 2.6457125786e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -180,7 +180,7 @@
         {
           "increment_number": 7,
           "step_time": 3.086664675e-07,
-          "total_time": 0.0,
+          "total_time": 3.086664675e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -206,7 +206,7 @@
         {
           "increment_number": 8,
           "step_time": 3.5276167714e-07,
-          "total_time": 0.0,
+          "total_time": 3.5276167714e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -232,7 +232,7 @@
         {
           "increment_number": 9,
           "step_time": 3.9685688679e-07,
-          "total_time": 0.0,
+          "total_time": 3.9685688679e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -258,7 +258,7 @@
         {
           "increment_number": 10,
           "step_time": 4.4095209643e-07,
-          "total_time": 0.0,
+          "total_time": 4.4095209643e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -284,7 +284,7 @@
         {
           "increment_number": 11,
           "step_time": 4.8504730607e-07,
-          "total_time": 0.0,
+          "total_time": 4.8504730607e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -310,7 +310,7 @@
         {
           "increment_number": 12,
           "step_time": 5.2914251572e-07,
-          "total_time": 0.0,
+          "total_time": 5.2914251572e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -336,7 +336,7 @@
         {
           "increment_number": 13,
           "step_time": 5.7323772536e-07,
-          "total_time": 0.0,
+          "total_time": 5.7323772536e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -362,7 +362,7 @@
         {
           "increment_number": 14,
           "step_time": 6.17332935e-07,
-          "total_time": 0.0,
+          "total_time": 6.17332935e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -388,7 +388,7 @@
         {
           "increment_number": 15,
           "step_time": 6.6142814464e-07,
-          "total_time": 0.0,
+          "total_time": 6.6142814464e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -414,7 +414,7 @@
         {
           "increment_number": 16,
           "step_time": 7.0552335429e-07,
-          "total_time": 0.0,
+          "total_time": 7.0552335429e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -440,7 +440,7 @@
         {
           "increment_number": 17,
           "step_time": 7.4961856393e-07,
-          "total_time": 0.0,
+          "total_time": 7.4961856393e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -466,7 +466,7 @@
         {
           "increment_number": 18,
           "step_time": 7.9371377357e-07,
-          "total_time": 0.0,
+          "total_time": 7.9371377357e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -492,7 +492,7 @@
         {
           "increment_number": 19,
           "step_time": 8.3780898322e-07,
-          "total_time": 0.0,
+          "total_time": 8.3780898322e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -518,7 +518,7 @@
         {
           "increment_number": 20,
           "step_time": 8.8190419286e-07,
-          "total_time": 0.0,
+          "total_time": 8.8190419286e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -544,7 +544,7 @@
         {
           "increment_number": 21,
           "step_time": 9.259994025e-07,
-          "total_time": 0.0,
+          "total_time": 9.259994025e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -570,7 +570,7 @@
         {
           "increment_number": 22,
           "step_time": 9.7009461214e-07,
-          "total_time": 0.0,
+          "total_time": 9.7009461214e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -596,7 +596,7 @@
         {
           "increment_number": 23,
           "step_time": 1.0141898218e-06,
-          "total_time": 0.0,
+          "total_time": 1.0141898218e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -622,7 +622,7 @@
         {
           "increment_number": 24,
           "step_time": 1.0582850314e-06,
-          "total_time": 0.0,
+          "total_time": 1.0582850314e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -648,7 +648,7 @@
         {
           "increment_number": 25,
           "step_time": 1.1023802411e-06,
-          "total_time": 0.0,
+          "total_time": 1.1023802411e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -674,7 +674,7 @@
         {
           "increment_number": 26,
           "step_time": 1.1464754507e-06,
-          "total_time": 0.0,
+          "total_time": 1.1464754507e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -700,7 +700,7 @@
         {
           "increment_number": 27,
           "step_time": 1.1905706604e-06,
-          "total_time": 0.0,
+          "total_time": 1.1905706604e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -726,7 +726,7 @@
         {
           "increment_number": 28,
           "step_time": 1.23466587e-06,
-          "total_time": 0.0,
+          "total_time": 1.23466587e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -752,7 +752,7 @@
         {
           "increment_number": 29,
           "step_time": 1.2787610796e-06,
-          "total_time": 0.0,
+          "total_time": 1.2787610796e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -778,7 +778,7 @@
         {
           "increment_number": 30,
           "step_time": 1.3228562893e-06,
-          "total_time": 0.0,
+          "total_time": 1.3228562893e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -804,7 +804,7 @@
         {
           "increment_number": 31,
           "step_time": 1.3669514989e-06,
-          "total_time": 0.0,
+          "total_time": 1.3669514989e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -830,7 +830,7 @@
         {
           "increment_number": 32,
           "step_time": 1.4110467086e-06,
-          "total_time": 0.0,
+          "total_time": 1.4110467086e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -856,7 +856,7 @@
         {
           "increment_number": 33,
           "step_time": 1.4551419182e-06,
-          "total_time": 0.0,
+          "total_time": 1.4551419182e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -882,7 +882,7 @@
         {
           "increment_number": 34,
           "step_time": 1.4992371279e-06,
-          "total_time": 0.0,
+          "total_time": 1.4992371279e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -908,7 +908,7 @@
         {
           "increment_number": 35,
           "step_time": 1.5433323375e-06,
-          "total_time": 0.0,
+          "total_time": 1.5433323375e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -934,7 +934,7 @@
         {
           "increment_number": 36,
           "step_time": 1.5874275471e-06,
-          "total_time": 0.0,
+          "total_time": 1.5874275471e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -960,7 +960,7 @@
         {
           "increment_number": 37,
           "step_time": 1.6315227568e-06,
-          "total_time": 0.0,
+          "total_time": 1.6315227568e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -986,7 +986,7 @@
         {
           "increment_number": 38,
           "step_time": 1.6756179664e-06,
-          "total_time": 0.0,
+          "total_time": 1.6756179664e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1012,7 +1012,7 @@
         {
           "increment_number": 39,
           "step_time": 1.7197131761e-06,
-          "total_time": 0.0,
+          "total_time": 1.7197131761e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1038,7 +1038,7 @@
         {
           "increment_number": 40,
           "step_time": 1.7638083857e-06,
-          "total_time": 0.0,
+          "total_time": 1.7638083857e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1064,7 +1064,7 @@
         {
           "increment_number": 41,
           "step_time": 1.8079035954e-06,
-          "total_time": 0.0,
+          "total_time": 1.8079035954e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1090,7 +1090,7 @@
         {
           "increment_number": 42,
           "step_time": 1.851998805e-06,
-          "total_time": 0.0,
+          "total_time": 1.851998805e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1116,7 +1116,7 @@
         {
           "increment_number": 43,
           "step_time": 1.8960940146e-06,
-          "total_time": 0.0,
+          "total_time": 1.8960940146e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1142,7 +1142,7 @@
         {
           "increment_number": 44,
           "step_time": 1.9401892243e-06,
-          "total_time": 0.0,
+          "total_time": 1.9401892243e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1168,7 +1168,7 @@
         {
           "increment_number": 45,
           "step_time": 1.9842844339e-06,
-          "total_time": 0.0,
+          "total_time": 1.9842844339e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1194,7 +1194,7 @@
         {
           "increment_number": 46,
           "step_time": 2.0283796436e-06,
-          "total_time": 0.0,
+          "total_time": 2.0283796436e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1220,7 +1220,7 @@
         {
           "increment_number": 47,
           "step_time": 2.0724748532e-06,
-          "total_time": 0.0,
+          "total_time": 2.0724748532e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1246,7 +1246,7 @@
         {
           "increment_number": 48,
           "step_time": 2.1165700629e-06,
-          "total_time": 0.0,
+          "total_time": 2.1165700629e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1272,7 +1272,7 @@
         {
           "increment_number": 49,
           "step_time": 2.1606652725e-06,
-          "total_time": 0.0,
+          "total_time": 2.1606652725e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1298,7 +1298,7 @@
         {
           "increment_number": 50,
           "step_time": 2.2047604821e-06,
-          "total_time": 0.0,
+          "total_time": 2.2047604821e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1324,7 +1324,7 @@
         {
           "increment_number": 51,
           "step_time": 2.2488556918e-06,
-          "total_time": 0.0,
+          "total_time": 2.2488556918e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1350,7 +1350,7 @@
         {
           "increment_number": 52,
           "step_time": 2.2929509014e-06,
-          "total_time": 0.0,
+          "total_time": 2.2929509014e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1376,7 +1376,7 @@
         {
           "increment_number": 53,
           "step_time": 2.3370461111e-06,
-          "total_time": 0.0,
+          "total_time": 2.3370461111e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1402,7 +1402,7 @@
         {
           "increment_number": 54,
           "step_time": 2.3811413207e-06,
-          "total_time": 0.0,
+          "total_time": 2.3811413207e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1428,7 +1428,7 @@
         {
           "increment_number": 55,
           "step_time": 2.4252365304e-06,
-          "total_time": 0.0,
+          "total_time": 2.4252365304e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1454,7 +1454,7 @@
         {
           "increment_number": 56,
           "step_time": 2.46933174e-06,
-          "total_time": 0.0,
+          "total_time": 2.46933174e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1480,7 +1480,7 @@
         {
           "increment_number": 57,
           "step_time": 2.5134269496e-06,
-          "total_time": 0.0,
+          "total_time": 2.5134269496e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1506,7 +1506,7 @@
         {
           "increment_number": 58,
           "step_time": 2.5575221593e-06,
-          "total_time": 0.0,
+          "total_time": 2.5575221593e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1532,7 +1532,7 @@
         {
           "increment_number": 59,
           "step_time": 2.6016173689e-06,
-          "total_time": 0.0,
+          "total_time": 2.6016173689e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1558,7 +1558,7 @@
         {
           "increment_number": 60,
           "step_time": 2.6457125786e-06,
-          "total_time": 0.0,
+          "total_time": 2.6457125786e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1584,7 +1584,7 @@
         {
           "increment_number": 61,
           "step_time": 2.6898077882e-06,
-          "total_time": 0.0,
+          "total_time": 2.6898077882e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1610,7 +1610,7 @@
         {
           "increment_number": 62,
           "step_time": 2.7339029979e-06,
-          "total_time": 0.0,
+          "total_time": 2.7339029979e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1636,7 +1636,7 @@
         {
           "increment_number": 63,
           "step_time": 2.7779982075e-06,
-          "total_time": 0.0,
+          "total_time": 2.7779982075e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1662,7 +1662,7 @@
         {
           "increment_number": 64,
           "step_time": 2.8220934171e-06,
-          "total_time": 0.0,
+          "total_time": 2.8220934171e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1688,7 +1688,7 @@
         {
           "increment_number": 65,
           "step_time": 2.8661886268e-06,
-          "total_time": 0.0,
+          "total_time": 2.8661886268e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1714,7 +1714,7 @@
         {
           "increment_number": 66,
           "step_time": 2.9102838364e-06,
-          "total_time": 0.0,
+          "total_time": 2.9102838364e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1740,7 +1740,7 @@
         {
           "increment_number": 67,
           "step_time": 2.9543790461e-06,
-          "total_time": 0.0,
+          "total_time": 2.9543790461e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1766,7 +1766,7 @@
         {
           "increment_number": 68,
           "step_time": 2.9984742557e-06,
-          "total_time": 0.0,
+          "total_time": 2.9984742557e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1792,7 +1792,7 @@
         {
           "increment_number": 69,
           "step_time": 3.0425694654e-06,
-          "total_time": 0.0,
+          "total_time": 3.0425694654e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1818,7 +1818,7 @@
         {
           "increment_number": 70,
           "step_time": 3.086664675e-06,
-          "total_time": 0.0,
+          "total_time": 3.086664675e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1844,7 +1844,7 @@
         {
           "increment_number": 71,
           "step_time": 3.1307598846e-06,
-          "total_time": 0.0,
+          "total_time": 3.1307598846e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1870,7 +1870,7 @@
         {
           "increment_number": 72,
           "step_time": 3.1748550943e-06,
-          "total_time": 0.0,
+          "total_time": 3.1748550943e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1896,7 +1896,7 @@
         {
           "increment_number": 73,
           "step_time": 3.2189503039e-06,
-          "total_time": 0.0,
+          "total_time": 3.2189503039e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1922,7 +1922,7 @@
         {
           "increment_number": 74,
           "step_time": 3.2630455136e-06,
-          "total_time": 0.0,
+          "total_time": 3.2630455136e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1948,7 +1948,7 @@
         {
           "increment_number": 75,
           "step_time": 3.3071407232e-06,
-          "total_time": 0.0,
+          "total_time": 3.3071407232e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -1974,7 +1974,7 @@
         {
           "increment_number": 76,
           "step_time": 3.3512359329e-06,
-          "total_time": 0.0,
+          "total_time": 3.3512359329e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2000,7 +2000,7 @@
         {
           "increment_number": 77,
           "step_time": 3.3953311425e-06,
-          "total_time": 0.0,
+          "total_time": 3.3953311425e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2026,7 +2026,7 @@
         {
           "increment_number": 78,
           "step_time": 3.4394263521e-06,
-          "total_time": 0.0,
+          "total_time": 3.4394263521e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2052,7 +2052,7 @@
         {
           "increment_number": 79,
           "step_time": 3.4835215618e-06,
-          "total_time": 0.0,
+          "total_time": 3.4835215618e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2078,7 +2078,7 @@
         {
           "increment_number": 80,
           "step_time": 3.5276167714e-06,
-          "total_time": 0.0,
+          "total_time": 3.5276167714e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2104,7 +2104,7 @@
         {
           "increment_number": 81,
           "step_time": 3.5717119811e-06,
-          "total_time": 0.0,
+          "total_time": 3.5717119811e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2130,7 +2130,7 @@
         {
           "increment_number": 82,
           "step_time": 3.6158071907e-06,
-          "total_time": 0.0,
+          "total_time": 3.6158071907e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2156,7 +2156,7 @@
         {
           "increment_number": 83,
           "step_time": 3.6599024004e-06,
-          "total_time": 0.0,
+          "total_time": 3.6599024004e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2182,7 +2182,7 @@
         {
           "increment_number": 84,
           "step_time": 3.70399761e-06,
-          "total_time": 0.0,
+          "total_time": 3.70399761e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2208,7 +2208,7 @@
         {
           "increment_number": 85,
           "step_time": 3.7480928197e-06,
-          "total_time": 0.0,
+          "total_time": 3.7480928197e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2234,7 +2234,7 @@
         {
           "increment_number": 86,
           "step_time": 3.7921880293e-06,
-          "total_time": 0.0,
+          "total_time": 3.7921880293e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2260,7 +2260,7 @@
         {
           "increment_number": 87,
           "step_time": 3.8362832389e-06,
-          "total_time": 0.0,
+          "total_time": 3.8362832389e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2286,7 +2286,7 @@
         {
           "increment_number": 88,
           "step_time": 3.8803784486e-06,
-          "total_time": 0.0,
+          "total_time": 3.8803784486e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2312,7 +2312,7 @@
         {
           "increment_number": 89,
           "step_time": 3.9244736582e-06,
-          "total_time": 0.0,
+          "total_time": 3.9244736582e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2338,7 +2338,7 @@
         {
           "increment_number": 90,
           "step_time": 3.9685688679e-06,
-          "total_time": 0.0,
+          "total_time": 3.9685688679e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2364,7 +2364,7 @@
         {
           "increment_number": 91,
           "step_time": 4.0126640775e-06,
-          "total_time": 0.0,
+          "total_time": 4.0126640775e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2390,7 +2390,7 @@
         {
           "increment_number": 92,
           "step_time": 4.0567592872e-06,
-          "total_time": 0.0,
+          "total_time": 4.0567592872e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2416,7 +2416,7 @@
         {
           "increment_number": 93,
           "step_time": 4.1008544968e-06,
-          "total_time": 0.0,
+          "total_time": 4.1008544968e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2442,7 +2442,7 @@
         {
           "increment_number": 94,
           "step_time": 4.1449497064e-06,
-          "total_time": 0.0,
+          "total_time": 4.1449497064e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2468,7 +2468,7 @@
         {
           "increment_number": 95,
           "step_time": 4.1890449161e-06,
-          "total_time": 0.0,
+          "total_time": 4.1890449161e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2494,7 +2494,7 @@
         {
           "increment_number": 96,
           "step_time": 4.2331401257e-06,
-          "total_time": 0.0,
+          "total_time": 4.2331401257e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2520,7 +2520,7 @@
         {
           "increment_number": 97,
           "step_time": 4.2772353354e-06,
-          "total_time": 0.0,
+          "total_time": 4.2772353354e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2546,7 +2546,7 @@
         {
           "increment_number": 98,
           "step_time": 4.321330545e-06,
-          "total_time": 0.0,
+          "total_time": 4.321330545e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2572,7 +2572,7 @@
         {
           "increment_number": 99,
           "step_time": 4.3654257547e-06,
-          "total_time": 0.0,
+          "total_time": 4.3654257547e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2598,7 +2598,7 @@
         {
           "increment_number": 100,
           "step_time": 4.4095209643e-06,
-          "total_time": 0.0,
+          "total_time": 4.4095209643e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2624,7 +2624,7 @@
         {
           "increment_number": 101,
           "step_time": 4.4536161739e-06,
-          "total_time": 0.0,
+          "total_time": 4.4536161739e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2650,7 +2650,7 @@
         {
           "increment_number": 102,
           "step_time": 4.4977113836e-06,
-          "total_time": 0.0,
+          "total_time": 4.4977113836e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2676,7 +2676,7 @@
         {
           "increment_number": 103,
           "step_time": 4.5418065932e-06,
-          "total_time": 0.0,
+          "total_time": 4.5418065932e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2702,7 +2702,7 @@
         {
           "increment_number": 104,
           "step_time": 4.5859018029e-06,
-          "total_time": 0.0,
+          "total_time": 4.5859018029e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2728,7 +2728,7 @@
         {
           "increment_number": 105,
           "step_time": 4.6299970125e-06,
-          "total_time": 0.0,
+          "total_time": 4.6299970125e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2754,7 +2754,7 @@
         {
           "increment_number": 106,
           "step_time": 4.6740922222e-06,
-          "total_time": 0.0,
+          "total_time": 4.6740922222e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2780,7 +2780,7 @@
         {
           "increment_number": 107,
           "step_time": 4.7181874318e-06,
-          "total_time": 0.0,
+          "total_time": 4.7181874318e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2806,7 +2806,7 @@
         {
           "increment_number": 108,
           "step_time": 4.7622826414e-06,
-          "total_time": 0.0,
+          "total_time": 4.7622826414e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2832,7 +2832,7 @@
         {
           "increment_number": 109,
           "step_time": 4.8063778511e-06,
-          "total_time": 0.0,
+          "total_time": 4.8063778511e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2858,7 +2858,7 @@
         {
           "increment_number": 110,
           "step_time": 4.8504730607e-06,
-          "total_time": 0.0,
+          "total_time": 4.8504730607e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2884,7 +2884,7 @@
         {
           "increment_number": 111,
           "step_time": 4.8945682704e-06,
-          "total_time": 0.0,
+          "total_time": 4.8945682704e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2910,7 +2910,7 @@
         {
           "increment_number": 112,
           "step_time": 4.93866348e-06,
-          "total_time": 0.0,
+          "total_time": 4.93866348e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2936,7 +2936,7 @@
         {
           "increment_number": 113,
           "step_time": 4.9827586897e-06,
-          "total_time": 0.0,
+          "total_time": 4.9827586897e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -2962,7 +2962,7 @@
         {
           "increment_number": 114,
           "step_time": 5e-06,
-          "total_time": 0.0,
+          "total_time": 5e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",

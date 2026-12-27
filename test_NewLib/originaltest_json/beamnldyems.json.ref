@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 5e-07,
-          "total_time": 0.0,
+          "total_time": 5e-07,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -56,7 +56,7 @@
         {
           "increment_number": 2,
           "step_time": 1e-06,
-          "total_time": 0.0,
+          "total_time": 1e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -88,7 +88,7 @@
         {
           "increment_number": 3,
           "step_time": 1.5e-06,
-          "total_time": 0.0,
+          "total_time": 1.5e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -120,7 +120,7 @@
         {
           "increment_number": 4,
           "step_time": 2e-06,
-          "total_time": 0.0,
+          "total_time": 2e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -152,7 +152,7 @@
         {
           "increment_number": 5,
           "step_time": 2.5e-06,
-          "total_time": 0.0,
+          "total_time": 2.5e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -184,7 +184,7 @@
         {
           "increment_number": 6,
           "step_time": 3e-06,
-          "total_time": 0.0,
+          "total_time": 3e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -216,7 +216,7 @@
         {
           "increment_number": 7,
           "step_time": 3.5e-06,
-          "total_time": 0.0,
+          "total_time": 3.5e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -248,7 +248,7 @@
         {
           "increment_number": 8,
           "step_time": 4e-06,
-          "total_time": 0.0,
+          "total_time": 4e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -280,7 +280,7 @@
         {
           "increment_number": 9,
           "step_time": 4.5e-06,
-          "total_time": 0.0,
+          "total_time": 4.5e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",
@@ -312,7 +312,7 @@
         {
           "increment_number": 10,
           "step_time": 5e-06,
-          "total_time": 0.0,
+          "total_time": 5e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",

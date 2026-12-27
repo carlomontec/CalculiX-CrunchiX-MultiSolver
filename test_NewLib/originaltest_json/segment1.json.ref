@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "node_sets": {
             "NALLN_U": {
               "set": "NALLN",
@@ -535,8 +535,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -641,7 +641,7 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 1.0,
+          "total_time": 2.0,
           "node_sets": {
             "NALLN_U": {
               "set": "NALLN",
@@ -1152,8 +1152,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {

@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "element_sets": {
             "EALLE_S": {
               "set": "EALLE",
@@ -34,8 +34,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {

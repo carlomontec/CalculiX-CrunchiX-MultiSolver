@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 0.01,
-          "total_time": 0.0,
+          "total_time": 0.01,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -126,7 +126,7 @@
         {
           "increment_number": 2,
           "step_time": 0.02,
-          "total_time": 0.0,
+          "total_time": 0.02,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -228,7 +228,7 @@
         {
           "increment_number": 3,
           "step_time": 0.035,
-          "total_time": 0.0,
+          "total_time": 0.035,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -330,7 +330,7 @@
         {
           "increment_number": 4,
           "step_time": 0.0575,
-          "total_time": 0.0,
+          "total_time": 0.0575,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -432,7 +432,7 @@
         {
           "increment_number": 5,
           "step_time": 0.09125,
-          "total_time": 0.0,
+          "total_time": 0.09125,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -534,7 +534,7 @@
         {
           "increment_number": 6,
           "step_time": 0.141875,
-          "total_time": 0.0,
+          "total_time": 0.141875,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -636,7 +636,7 @@
         {
           "increment_number": 7,
           "step_time": 0.2178125,
-          "total_time": 0.0,
+          "total_time": 0.2178125,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -738,7 +738,7 @@
         {
           "increment_number": 8,
           "step_time": 0.33171875,
-          "total_time": 0.0,
+          "total_time": 0.33171875,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -840,7 +840,7 @@
         {
           "increment_number": 9,
           "step_time": 0.502578125,
-          "total_time": 0.0,
+          "total_time": 0.502578125,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -942,7 +942,7 @@
         {
           "increment_number": 10,
           "step_time": 0.7588671875,
-          "total_time": 0.0,
+          "total_time": 0.7588671875,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1044,7 +1044,7 @@
         {
           "increment_number": 11,
           "step_time": 1.1433007813,
-          "total_time": 0.0,
+          "total_time": 1.1433007813,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1146,7 +1146,7 @@
         {
           "increment_number": 12,
           "step_time": 1.7199511719,
-          "total_time": 0.0,
+          "total_time": 1.7199511719,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1248,7 +1248,7 @@
         {
           "increment_number": 13,
           "step_time": 2.5849267578,
-          "total_time": 0.0,
+          "total_time": 2.5849267578,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1350,7 +1350,7 @@
         {
           "increment_number": 14,
           "step_time": 3.8823901367,
-          "total_time": 0.0,
+          "total_time": 3.8823901367,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1452,7 +1452,7 @@
         {
           "increment_number": 15,
           "step_time": 5.8285852051,
-          "total_time": 0.0,
+          "total_time": 5.8285852051,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1554,7 +1554,7 @@
         {
           "increment_number": 16,
           "step_time": 8.7478778076,
-          "total_time": 0.0,
+          "total_time": 8.7478778076,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1656,7 +1656,7 @@
         {
           "increment_number": 17,
           "step_time": 13.126816711,
-          "total_time": 0.0,
+          "total_time": 13.126816711,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1758,7 +1758,7 @@
         {
           "increment_number": 18,
           "step_time": 19.695225067,
-          "total_time": 0.0,
+          "total_time": 19.695225067,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1860,7 +1860,7 @@
         {
           "increment_number": 19,
           "step_time": 29.547837601,
-          "total_time": 0.0,
+          "total_time": 29.547837601,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -1962,7 +1962,7 @@
         {
           "increment_number": 20,
           "step_time": 44.326756401,
-          "total_time": 0.0,
+          "total_time": 44.326756401,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2064,7 +2064,7 @@
         {
           "increment_number": 21,
           "step_time": 66.495134602,
-          "total_time": 0.0,
+          "total_time": 66.495134602,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2166,7 +2166,7 @@
         {
           "increment_number": 22,
           "step_time": 99.747701902,
-          "total_time": 0.0,
+          "total_time": 99.747701902,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2268,7 +2268,7 @@
         {
           "increment_number": 23,
           "step_time": 149.62655285,
-          "total_time": 0.0,
+          "total_time": 149.62655285,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2370,7 +2370,7 @@
         {
           "increment_number": 24,
           "step_time": 224.44482928,
-          "total_time": 0.0,
+          "total_time": 224.44482928,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2472,7 +2472,7 @@
         {
           "increment_number": 25,
           "step_time": 336.67224392,
-          "total_time": 0.0,
+          "total_time": 336.67224392,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2574,7 +2574,7 @@
         {
           "increment_number": 26,
           "step_time": 505.01336588,
-          "total_time": 0.0,
+          "total_time": 505.01336588,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2676,7 +2676,7 @@
         {
           "increment_number": 27,
           "step_time": 757.52504882,
-          "total_time": 0.0,
+          "total_time": 757.52504882,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -2778,7 +2778,7 @@
         {
           "increment_number": 28,
           "step_time": 1000.0,
-          "total_time": 0.0,
+          "total_time": 1000.0,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",

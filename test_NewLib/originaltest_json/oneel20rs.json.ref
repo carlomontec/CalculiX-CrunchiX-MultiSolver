@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 0.5,
-          "total_time": -1.0,
+          "total_time": -0.5,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",
@@ -122,7 +122,7 @@
         {
           "increment_number": 2,
           "step_time": 1.0,
-          "total_time": -1.0,
+          "total_time": 0.0,
           "node_sets": {
             "NALLN_NT": {
               "set": "NALLN",

@@ -172,7 +172,7 @@
         {
           "increment_number": 0,
           "step_time": 200.0,
-          "total_time": 0.0,
+          "total_time": 200.0,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",

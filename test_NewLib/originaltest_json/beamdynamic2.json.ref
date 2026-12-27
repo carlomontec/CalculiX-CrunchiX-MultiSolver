@@ -112,7 +112,7 @@
         {
           "increment_number": 1,
           "step_time": 1e-06,
-          "total_time": 1e-06,
+          "total_time": 2e-06,
           "node_sets": {
             "N1N_U": {
               "set": "N1N",

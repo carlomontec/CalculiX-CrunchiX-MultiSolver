@@ -24,17 +24,17 @@
         {
           "increment_number": 10,
           "step_time": 7.588671875,
-          "total_time": 0.0
+          "total_time": 7.588671875
         },
         {
           "increment_number": 20,
           "step_time": 218.84694519,
-          "total_time": 0.0
+          "total_time": 218.84694519
         },
         {
           "increment_number": 29,
           "step_time": 1000.0,
-          "total_time": 0.0
+          "total_time": 1000.0
         }
       ]
     }

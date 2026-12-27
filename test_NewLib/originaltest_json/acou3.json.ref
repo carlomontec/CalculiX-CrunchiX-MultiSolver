@@ -227,7 +227,7 @@
         {
           "increment_number": 25,
           "step_time": 0.025,
-          "total_time": 0.0,
+          "total_time": 0.025,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -253,7 +253,7 @@
         {
           "increment_number": 50,
           "step_time": 0.05,
-          "total_time": 0.0,
+          "total_time": 0.05,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -279,7 +279,7 @@
         {
           "increment_number": 75,
           "step_time": 0.075,
-          "total_time": 0.0,
+          "total_time": 0.075,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -305,7 +305,7 @@
         {
           "increment_number": 100,
           "step_time": 0.1,
-          "total_time": 0.0,
+          "total_time": 0.1,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -331,7 +331,7 @@
         {
           "increment_number": 125,
           "step_time": 0.125,
-          "total_time": 0.0,
+          "total_time": 0.125,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -357,7 +357,7 @@
         {
           "increment_number": 150,
           "step_time": 0.15,
-          "total_time": 0.0,
+          "total_time": 0.15,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -383,7 +383,7 @@
         {
           "increment_number": 175,
           "step_time": 0.175,
-          "total_time": 0.0,
+          "total_time": 0.175,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -409,7 +409,7 @@
         {
           "increment_number": 200,
           "step_time": 0.2,
-          "total_time": 0.0,
+          "total_time": 0.2,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -435,7 +435,7 @@
         {
           "increment_number": 225,
           "step_time": 0.225,
-          "total_time": 0.0,
+          "total_time": 0.225,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -461,7 +461,7 @@
         {
           "increment_number": 250,
           "step_time": 0.25,
-          "total_time": 0.0,
+          "total_time": 0.25,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -487,7 +487,7 @@
         {
           "increment_number": 275,
           "step_time": 0.275,
-          "total_time": 0.0,
+          "total_time": 0.275,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",
@@ -513,7 +513,7 @@
         {
           "increment_number": 300,
           "step_time": 0.3,
-          "total_time": 0.0,
+          "total_time": 0.3,
           "node_sets": {
             "MIDN_U": {
               "set": "MIDN",

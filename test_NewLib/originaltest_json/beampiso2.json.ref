@@ -24,7 +24,7 @@
         {
           "increment_number": 1,
           "step_time": 0.01,
-          "total_time": 0.0,
+          "total_time": 0.01,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -34,8 +34,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -56,7 +56,7 @@
         {
           "increment_number": 2,
           "step_time": 0.02,
-          "total_time": 0.0,
+          "total_time": 0.02,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -66,8 +66,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -88,7 +88,7 @@
         {
           "increment_number": 3,
           "step_time": 0.035,
-          "total_time": 0.0,
+          "total_time": 0.035,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -98,8 +98,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -120,7 +120,7 @@
         {
           "increment_number": 4,
           "step_time": 0.0575,
-          "total_time": 0.0,
+          "total_time": 0.0575,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -130,8 +130,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -152,7 +152,7 @@
         {
           "increment_number": 5,
           "step_time": 0.09125,
-          "total_time": 0.0,
+          "total_time": 0.09125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -162,8 +162,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -184,7 +184,7 @@
         {
           "increment_number": 6,
           "step_time": 0.141875,
-          "total_time": 0.0,
+          "total_time": 0.141875,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -194,8 +194,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -216,7 +216,7 @@
         {
           "increment_number": 7,
           "step_time": 0.2178125,
-          "total_time": 0.0,
+          "total_time": 0.2178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -226,8 +226,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -248,7 +248,7 @@
         {
           "increment_number": 8,
           "step_time": 0.3178125,
-          "total_time": 0.0,
+          "total_time": 0.3178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -258,8 +258,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -280,7 +280,7 @@
         {
           "increment_number": 9,
           "step_time": 0.4178125,
-          "total_time": 0.0,
+          "total_time": 0.4178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -290,8 +290,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -312,7 +312,7 @@
         {
           "increment_number": 10,
           "step_time": 0.5178125,
-          "total_time": 0.0,
+          "total_time": 0.5178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -322,8 +322,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -344,7 +344,7 @@
         {
           "increment_number": 11,
           "step_time": 0.6178125,
-          "total_time": 0.0,
+          "total_time": 0.6178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -354,8 +354,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -376,7 +376,7 @@
         {
           "increment_number": 12,
           "step_time": 0.7178125,
-          "total_time": 0.0,
+          "total_time": 0.7178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -386,8 +386,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -408,7 +408,7 @@
         {
           "increment_number": 13,
           "step_time": 0.8178125,
-          "total_time": 0.0,
+          "total_time": 0.8178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -418,8 +418,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -440,7 +440,7 @@
         {
           "increment_number": 14,
           "step_time": 0.9178125,
-          "total_time": 0.0,
+          "total_time": 0.9178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -450,8 +450,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -472,7 +472,7 @@
         {
           "increment_number": 15,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -482,8 +482,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -511,7 +511,7 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 1.0,
+          "total_time": 2.0,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -521,8 +521,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -550,7 +550,7 @@
         {
           "increment_number": 1,
           "step_time": 0.01,
-          "total_time": 2.0,
+          "total_time": 2.01,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -560,8 +560,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -582,7 +582,7 @@
         {
           "increment_number": 2,
           "step_time": 0.02,
-          "total_time": 2.0,
+          "total_time": 2.02,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -592,8 +592,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -614,7 +614,7 @@
         {
           "increment_number": 3,
           "step_time": 0.035,
-          "total_time": 2.0,
+          "total_time": 2.035,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -624,8 +624,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -646,7 +646,7 @@
         {
           "increment_number": 4,
           "step_time": 0.0575,
-          "total_time": 2.0,
+          "total_time": 2.0575,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -656,8 +656,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -678,7 +678,7 @@
         {
           "increment_number": 5,
           "step_time": 0.09125,
-          "total_time": 2.0,
+          "total_time": 2.09125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -688,8 +688,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -710,7 +710,7 @@
         {
           "increment_number": 6,
           "step_time": 0.141875,
-          "total_time": 2.0,
+          "total_time": 2.141875,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -720,8 +720,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -742,7 +742,7 @@
         {
           "increment_number": 7,
           "step_time": 0.2178125,
-          "total_time": 2.0,
+          "total_time": 2.2178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -752,8 +752,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -774,7 +774,7 @@
         {
           "increment_number": 8,
           "step_time": 0.3178125,
-          "total_time": 2.0,
+          "total_time": 2.3178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -784,8 +784,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -806,7 +806,7 @@
         {
           "increment_number": 9,
           "step_time": 0.4178125,
-          "total_time": 2.0,
+          "total_time": 2.4178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -816,8 +816,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -838,7 +838,7 @@
         {
           "increment_number": 10,
           "step_time": 0.5178125,
-          "total_time": 2.0,
+          "total_time": 2.5178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -848,8 +848,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -870,7 +870,7 @@
         {
           "increment_number": 11,
           "step_time": 0.6178125,
-          "total_time": 2.0,
+          "total_time": 2.6178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -880,8 +880,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -902,7 +902,7 @@
         {
           "increment_number": 12,
           "step_time": 0.7178125,
-          "total_time": 2.0,
+          "total_time": 2.7178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -912,8 +912,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -934,7 +934,7 @@
         {
           "increment_number": 13,
           "step_time": 0.8178125,
-          "total_time": 2.0,
+          "total_time": 2.8178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -944,8 +944,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -966,7 +966,7 @@
         {
           "increment_number": 14,
           "step_time": 0.9178125,
-          "total_time": 2.0,
+          "total_time": 2.9178125,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -976,8 +976,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {
@@ -998,7 +998,7 @@
         {
           "increment_number": 15,
           "step_time": 1.0,
-          "total_time": 2.0,
+          "total_time": 3.0,
           "element_sets": {
             "E1E_S": {
               "set": "E1E",
@@ -1008,8 +1008,8 @@
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {

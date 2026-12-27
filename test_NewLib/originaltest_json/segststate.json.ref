@@ -45,7 +45,7 @@
         {
           "increment_number": 0,
           "step_time": 500000.0,
-          "total_time": 0.0,
+          "total_time": 500000.0,
           "node_sets": {
             "NALLN_U": {
               "set": "NALLN",
