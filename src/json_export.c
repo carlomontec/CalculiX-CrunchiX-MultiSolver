@@ -354,6 +354,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
     g_current_inc_open = 0;
   }
 
+  /* ttime is the total time at the start of the step */
   if (!g_current_inc_open) {
     if (g_step_has_increments) {
       buf_append(&g_steps_buf, ",\n        {\n");
@@ -363,7 +364,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
     }
     buf_printf(&g_steps_buf, "          \"increment_number\": %d,\n", (int)iinc);
     buf_append(&g_steps_buf, "          \"step_time\": "); buf_print_float(&g_steps_buf, time); buf_append(&g_steps_buf, ",\n");
-    buf_append(&g_steps_buf, "          \"total_time\": "); buf_print_float(&g_steps_buf, ttime);
+    buf_append(&g_steps_buf, "          \"total_time\": "); buf_print_float(&g_steps_buf, ttime + time);
     g_current_inc_open = 1;
     g_last_iinc = iinc;
   }
