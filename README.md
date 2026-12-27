@@ -104,15 +104,15 @@ ccx -j tensor_ro_dry
     "increments": [{
       "increment_number": 10, "step_time": 1.0,
       "node_sets": {
-        "NALLN_U": {
+        "NALL_U": {
           "field": "U", "nodes": [1, 2, 3, ...], "components": ["u1", "u2", "u3"],
           "values": [[0.0, 0.0, 0.0], [0.010, 0.0, 0.003], [0.028, -0.005, 0.003], ...]
         },
-        "NALLN_RF": { "field": "RF", ... }
+        "NALL_RF": { "field": "RF", ... }
       },
       "element_sets": {
-        "EALLE_S": {
-          "field": "S", "components": ["sxx", "syy", "szz", "sxy", "syz", "szx"],
+        "EALL_S": {
+          "field": "S", "components": ["sxx", "syy", "szz", "sxy", "sxz", "syz"],
           "values": [{ "element": 1, "s": [1550.47, 895.85, 1201.44, 385.31, ...] }]
         }
       }
@@ -126,7 +126,7 @@ Reading it in Python takes three lines:
 ```python
 import json
 inc = json.load(open("tensor_ro_dry.json"))["steps"][0]["increments"][-1]
-u = inc["node_sets"]["NALLN_U"]["values"]   # list of [u1, u2, u3] per node
+u = inc["node_sets"]["NALL_U"]["values"]   # list of [u1, u2, u3] per node
 ```
 
 The full schema and Julia/MATLAB examples are in [docs/JSON_EXPORT.md](docs/JSON_EXPORT.md).

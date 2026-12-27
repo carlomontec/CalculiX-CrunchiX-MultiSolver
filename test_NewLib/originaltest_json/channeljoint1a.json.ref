@@ -24,10 +24,10 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "node_sets": {
-            "NALLN_U": {
-              "set": "NALLN",
+            "NALL_U": {
+              "set": "NALL",
               "field": "U",
               "nodes": [
                 1,
@@ -171,8 +171,8 @@
                 ]
               ]
             },
-            "NALLN_NT": {
-              "set": "NALLN",
+            "NALL_NT": {
+              "set": "NALL",
               "field": "NT",
               "nodes": [
                 1,

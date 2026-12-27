@@ -24,10 +24,10 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "node_sets": {
-            "NOUTN_U": {
-              "set": "NOUTN",
+            "NOUT_U": {
+              "set": "NOUT",
               "field": "U",
               "nodes": [
                 262,
@@ -87,8 +87,8 @@
                 ]
               ]
             },
-            "NOUTN_RF": {
-              "set": "NOUTN",
+            "NOUT_RF": {
+              "set": "NOUT",
               "field": "RF",
               "nodes": [
                 262,

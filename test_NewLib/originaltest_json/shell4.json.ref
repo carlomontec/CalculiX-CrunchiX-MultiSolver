@@ -24,10 +24,10 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "node_sets": {
-            "NPARTN_U": {
-              "set": "NPARTN",
+            "NPART_U": {
+              "set": "NPART",
               "field": "U",
               "nodes": [
                 123,
@@ -149,16 +149,16 @@
             }
           },
           "element_sets": {
-            "EPARTE_S": {
-              "set": "EPARTE",
+            "EPART_S": {
+              "set": "EPART",
               "field": "S",
               "components": [
                 "sxx",
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {

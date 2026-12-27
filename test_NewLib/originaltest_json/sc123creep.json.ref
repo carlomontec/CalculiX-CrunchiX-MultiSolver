@@ -24,10 +24,10 @@
         {
           "increment_number": 11,
           "step_time": 72.0,
-          "total_time": 0.0,
+          "total_time": 72.0,
           "node_sets": {
-            "NALLN_U": {
-              "set": "NALLN",
+            "NALL_U": {
+              "set": "NALL",
               "field": "U",
               "nodes": [
                 2,
@@ -161,16 +161,16 @@
             }
           },
           "element_sets": {
-            "EALLE_S": {
-              "set": "EALLE",
+            "EALL_S": {
+              "set": "EALL",
               "field": "S",
               "components": [
                 "sxx",
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {

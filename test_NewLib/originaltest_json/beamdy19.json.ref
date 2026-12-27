@@ -107,10 +107,10 @@
         {
           "increment_number": 1,
           "step_time": 1e-06,
-          "total_time": 0.0,
+          "total_time": 1e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -139,10 +139,10 @@
         {
           "increment_number": 2,
           "step_time": 2e-06,
-          "total_time": 0.0,
+          "total_time": 2e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -171,10 +171,10 @@
         {
           "increment_number": 3,
           "step_time": 3e-06,
-          "total_time": 0.0,
+          "total_time": 3e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -203,10 +203,10 @@
         {
           "increment_number": 4,
           "step_time": 4e-06,
-          "total_time": 0.0,
+          "total_time": 4e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -235,10 +235,10 @@
         {
           "increment_number": 5,
           "step_time": 5e-06,
-          "total_time": 0.0,
+          "total_time": 5e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -267,10 +267,10 @@
         {
           "increment_number": 6,
           "step_time": 6e-06,
-          "total_time": 0.0,
+          "total_time": 6e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -299,10 +299,10 @@
         {
           "increment_number": 7,
           "step_time": 7e-06,
-          "total_time": 0.0,
+          "total_time": 7e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -331,10 +331,10 @@
         {
           "increment_number": 8,
           "step_time": 8e-06,
-          "total_time": 0.0,
+          "total_time": 8e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -363,10 +363,10 @@
         {
           "increment_number": 9,
           "step_time": 9e-06,
-          "total_time": 0.0,
+          "total_time": 9e-06,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -395,10 +395,10 @@
         {
           "increment_number": 10,
           "step_time": 1e-05,
-          "total_time": 0.0,
+          "total_time": 1e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -427,10 +427,10 @@
         {
           "increment_number": 11,
           "step_time": 1.1e-05,
-          "total_time": 0.0,
+          "total_time": 1.1e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -459,10 +459,10 @@
         {
           "increment_number": 12,
           "step_time": 1.2e-05,
-          "total_time": 0.0,
+          "total_time": 1.2e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -491,10 +491,10 @@
         {
           "increment_number": 13,
           "step_time": 1.3e-05,
-          "total_time": 0.0,
+          "total_time": 1.3e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -523,10 +523,10 @@
         {
           "increment_number": 14,
           "step_time": 1.4e-05,
-          "total_time": 0.0,
+          "total_time": 1.4e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -555,10 +555,10 @@
         {
           "increment_number": 15,
           "step_time": 1.5e-05,
-          "total_time": 0.0,
+          "total_time": 1.5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -587,10 +587,10 @@
         {
           "increment_number": 16,
           "step_time": 1.6e-05,
-          "total_time": 0.0,
+          "total_time": 1.6e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -619,10 +619,10 @@
         {
           "increment_number": 17,
           "step_time": 1.7e-05,
-          "total_time": 0.0,
+          "total_time": 1.7e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -651,10 +651,10 @@
         {
           "increment_number": 18,
           "step_time": 1.8e-05,
-          "total_time": 0.0,
+          "total_time": 1.8e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -683,10 +683,10 @@
         {
           "increment_number": 19,
           "step_time": 1.9e-05,
-          "total_time": 0.0,
+          "total_time": 1.9e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -715,10 +715,10 @@
         {
           "increment_number": 20,
           "step_time": 2e-05,
-          "total_time": 0.0,
+          "total_time": 2e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -747,10 +747,10 @@
         {
           "increment_number": 21,
           "step_time": 2.1e-05,
-          "total_time": 0.0,
+          "total_time": 2.1e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -779,10 +779,10 @@
         {
           "increment_number": 22,
           "step_time": 2.2e-05,
-          "total_time": 0.0,
+          "total_time": 2.2e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -811,10 +811,10 @@
         {
           "increment_number": 23,
           "step_time": 2.3e-05,
-          "total_time": 0.0,
+          "total_time": 2.3e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -843,10 +843,10 @@
         {
           "increment_number": 24,
           "step_time": 2.4e-05,
-          "total_time": 0.0,
+          "total_time": 2.4e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -875,10 +875,10 @@
         {
           "increment_number": 25,
           "step_time": 2.5e-05,
-          "total_time": 0.0,
+          "total_time": 2.5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -907,10 +907,10 @@
         {
           "increment_number": 26,
           "step_time": 2.6e-05,
-          "total_time": 0.0,
+          "total_time": 2.6e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -939,10 +939,10 @@
         {
           "increment_number": 27,
           "step_time": 2.7e-05,
-          "total_time": 0.0,
+          "total_time": 2.7e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -971,10 +971,10 @@
         {
           "increment_number": 28,
           "step_time": 2.8e-05,
-          "total_time": 0.0,
+          "total_time": 2.8e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1003,10 +1003,10 @@
         {
           "increment_number": 29,
           "step_time": 2.9e-05,
-          "total_time": 0.0,
+          "total_time": 2.9e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1035,10 +1035,10 @@
         {
           "increment_number": 30,
           "step_time": 3e-05,
-          "total_time": 0.0,
+          "total_time": 3e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1074,10 +1074,10 @@
         {
           "increment_number": 1,
           "step_time": 1e-06,
-          "total_time": 3e-05,
+          "total_time": 3.1e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1106,10 +1106,10 @@
         {
           "increment_number": 2,
           "step_time": 2e-06,
-          "total_time": 3e-05,
+          "total_time": 3.2e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1138,10 +1138,10 @@
         {
           "increment_number": 3,
           "step_time": 3e-06,
-          "total_time": 3e-05,
+          "total_time": 3.3e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1170,10 +1170,10 @@
         {
           "increment_number": 4,
           "step_time": 4e-06,
-          "total_time": 3e-05,
+          "total_time": 3.4e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1202,10 +1202,10 @@
         {
           "increment_number": 5,
           "step_time": 5e-06,
-          "total_time": 3e-05,
+          "total_time": 3.5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1234,10 +1234,10 @@
         {
           "increment_number": 6,
           "step_time": 6e-06,
-          "total_time": 3e-05,
+          "total_time": 3.6e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1266,10 +1266,10 @@
         {
           "increment_number": 7,
           "step_time": 7e-06,
-          "total_time": 3e-05,
+          "total_time": 3.7e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1298,10 +1298,10 @@
         {
           "increment_number": 8,
           "step_time": 8e-06,
-          "total_time": 3e-05,
+          "total_time": 3.8e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1330,10 +1330,10 @@
         {
           "increment_number": 9,
           "step_time": 9e-06,
-          "total_time": 3e-05,
+          "total_time": 3.9e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1362,10 +1362,10 @@
         {
           "increment_number": 10,
           "step_time": 1e-05,
-          "total_time": 3e-05,
+          "total_time": 4e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1394,10 +1394,10 @@
         {
           "increment_number": 11,
           "step_time": 1.1e-05,
-          "total_time": 3e-05,
+          "total_time": 4.1e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1426,10 +1426,10 @@
         {
           "increment_number": 12,
           "step_time": 1.2e-05,
-          "total_time": 3e-05,
+          "total_time": 4.2e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1458,10 +1458,10 @@
         {
           "increment_number": 13,
           "step_time": 1.3e-05,
-          "total_time": 3e-05,
+          "total_time": 4.3e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1490,10 +1490,10 @@
         {
           "increment_number": 14,
           "step_time": 1.4e-05,
-          "total_time": 3e-05,
+          "total_time": 4.4e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1522,10 +1522,10 @@
         {
           "increment_number": 15,
           "step_time": 1.5e-05,
-          "total_time": 3e-05,
+          "total_time": 4.5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1554,10 +1554,10 @@
         {
           "increment_number": 16,
           "step_time": 1.6e-05,
-          "total_time": 3e-05,
+          "total_time": 4.6e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1586,10 +1586,10 @@
         {
           "increment_number": 17,
           "step_time": 1.7e-05,
-          "total_time": 3e-05,
+          "total_time": 4.7e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1618,10 +1618,10 @@
         {
           "increment_number": 18,
           "step_time": 1.8e-05,
-          "total_time": 3e-05,
+          "total_time": 4.8e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1650,10 +1650,10 @@
         {
           "increment_number": 19,
           "step_time": 1.9e-05,
-          "total_time": 3e-05,
+          "total_time": 4.9e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1682,10 +1682,10 @@
         {
           "increment_number": 20,
           "step_time": 2e-05,
-          "total_time": 3e-05,
+          "total_time": 5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1714,10 +1714,10 @@
         {
           "increment_number": 21,
           "step_time": 2.1e-05,
-          "total_time": 3e-05,
+          "total_time": 5.1e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1746,10 +1746,10 @@
         {
           "increment_number": 22,
           "step_time": 2.2e-05,
-          "total_time": 3e-05,
+          "total_time": 5.2e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1778,10 +1778,10 @@
         {
           "increment_number": 23,
           "step_time": 2.3e-05,
-          "total_time": 3e-05,
+          "total_time": 5.3e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1810,10 +1810,10 @@
         {
           "increment_number": 24,
           "step_time": 2.4e-05,
-          "total_time": 3e-05,
+          "total_time": 5.4e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1842,10 +1842,10 @@
         {
           "increment_number": 25,
           "step_time": 2.5e-05,
-          "total_time": 3e-05,
+          "total_time": 5.5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1874,10 +1874,10 @@
         {
           "increment_number": 26,
           "step_time": 2.6e-05,
-          "total_time": 3e-05,
+          "total_time": 5.6e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1906,10 +1906,10 @@
         {
           "increment_number": 27,
           "step_time": 2.7e-05,
-          "total_time": 3e-05,
+          "total_time": 5.7e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1938,10 +1938,10 @@
         {
           "increment_number": 28,
           "step_time": 2.8e-05,
-          "total_time": 3e-05,
+          "total_time": 5.8e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -1970,10 +1970,10 @@
         {
           "increment_number": 29,
           "step_time": 2.9e-05,
-          "total_time": 3e-05,
+          "total_time": 5.9e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,
@@ -2002,10 +2002,10 @@
         {
           "increment_number": 30,
           "step_time": 3e-05,
-          "total_time": 3e-05,
+          "total_time": 6e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100,

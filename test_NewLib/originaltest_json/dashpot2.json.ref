@@ -53,10 +53,10 @@
         {
           "increment_number": 0,
           "step_time": 63000.0,
-          "total_time": 0.0,
+          "total_time": 63000.0,
           "node_sets": {
-            "N2N_U": {
-              "set": "N2N",
+            "N2_U": {
+              "set": "N2",
               "field": "U",
               "nodes": [
                 2
@@ -74,8 +74,8 @@
                 ]
               ]
             },
-            "N1N_RF": {
-              "set": "N1N",
+            "N1_RF": {
+              "set": "N1",
               "field": "RF",
               "nodes": [
                 1

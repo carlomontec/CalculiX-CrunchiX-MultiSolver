@@ -24,7 +24,7 @@
         {
           "increment_number": 162,
           "step_time": 1e-05,
-          "total_time": 0.0
+          "total_time": 1e-05
         }
       ]
     }

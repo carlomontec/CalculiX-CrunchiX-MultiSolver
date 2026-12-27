@@ -299,6 +299,53 @@ static void clean_name(char *dst, const char *src, size_t maxlen) {
   dst[i] = '\0';
 }
 
+/* Members of a set in the order of the .dat file. A range defined with
+   GENERATE is stored in ialset as (first, last, -increment). iset < 0
+   selects 1..max. Numbers above max are skipped. Returns the number of
+   members; the caller frees *members. */
+static ITG expand_set(ITG iset, const ITG *istartset, const ITG *iendset,
+                      const ITG *ialset, ITG max, ITG **members) {
+  ITG count = 0, capacity = 64;
+  ITG *list = (ITG *)malloc(capacity * sizeof(ITG));
+  ITG start = (iset >= 0) ? istartset[iset] - 1 : 0;
+  ITG end = (iset >= 0) ? iendset[iset] : 1;
+
+  for (ITG k = start; k < end && list; k++) {
+    ITG first, last, inc = 1;
+    if (iset < 0) {
+      first = 1;
+      last = max;
+    } else if (ialset[k] > 0) {
+      /* the end of a range is added together with the range */
+      if (k + 1 < end && ialset[k + 1] < 0) continue;
+      first = last = ialset[k];
+    } else {
+      inc = -ialset[k];
+      first = ialset[k - 2] + inc;
+      last = ialset[k - 1];
+    }
+    for (ITG id = first; id <= last; id += inc) {
+      if (id <= 0 || id > max) continue;
+      if (count == capacity) {
+        ITG *larger = (ITG *)realloc(list, 2 * capacity * sizeof(ITG));
+        if (!larger) break;
+        list = larger;
+        capacity *= 2;
+      }
+      list[count++] = id;
+    }
+  }
+  *members = list;
+  return list ? count : 0;
+}
+
+/* CalculiX appends N to the name of a node set and E to that of an element
+   set; the export uses the name of the input deck. */
+static void strip_set_suffix(char *name, char suffix) {
+  size_t len = strlen(name);
+  if (len > 1 && name[len - 1] == suffix) name[len - 1] = '\0';
+}
+
 void json_export_results(double *v, double *fn, double *stx, double *stn,
                          double *een, double *ener, double *energy,
                          char *prlab, char *prset, ITG nprint,
@@ -314,6 +361,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
     g_current_inc_open = 0;
   }
 
+  /* ttime is the total time at the start of the step */
   if (!g_current_inc_open) {
     if (g_step_has_increments) {
       buf_append(&g_steps_buf, ",\n        {\n");
@@ -323,7 +371,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
     }
     buf_printf(&g_steps_buf, "          \"increment_number\": %d,\n", (int)iinc);
     buf_append(&g_steps_buf, "          \"step_time\": "); buf_print_float(&g_steps_buf, time); buf_append(&g_steps_buf, ",\n");
-    buf_append(&g_steps_buf, "          \"total_time\": "); buf_print_float(&g_steps_buf, ttime);
+    buf_append(&g_steps_buf, "          \"total_time\": "); buf_print_float(&g_steps_buf, ttime + time);
     g_current_inc_open = 1;
     g_last_iinc = iinc;
   }
@@ -358,6 +406,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
         strcmp(setname, "EALL") != 0 && strcmp(setname, "EALLE") != 0) {
       continue;
     }
+    strip_set_suffix(setname, is_nodal ? 'N' : 'E');
 
     /* Check for Nodal Output (U, RF, NT, HGN, etc.) */
     if (strcmp(label, "U") == 0 || strcmp(label, "RF") == 0 ||
@@ -374,45 +423,34 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
       buf_printf(&g_steps_buf, "              \"field\": \"%s\",\n", label);
       buf_append(&g_steps_buf, "              \"nodes\": [");
 
-      ITG start = (iset >= 0) ? istartset[iset] - 1 : 0;
-      ITG end = (iset >= 0) ? iendset[iset] : nk;
-      int is_all = (iset < 0);
-
-      int node_count = 0;
-      for (ITG k = start; k < end; k++) {
-        ITG node = is_all ? (k + 1) : ialset[k];
-        if (node <= 0 || node > nk) continue;
-        if (node_count > 0) buf_append(&g_steps_buf, ", ");
-        buf_printf(&g_steps_buf, "%d", (int)node);
-        node_count++;
+      ITG *nodes = NULL;
+      ITG node_count = expand_set(iset, istartset, iendset, ialset, nk, &nodes);
+      for (ITG k = 0; k < node_count; k++) {
+        if (k > 0) buf_append(&g_steps_buf, ", ");
+        buf_printf(&g_steps_buf, "%d", (int)nodes[k]);
       }
       buf_append(&g_steps_buf, "],\n");
 
       if (strcmp(label, "U") == 0 && v) {
         buf_append(&g_steps_buf, "              \"components\": [\"u1\", \"u2\", \"u3\"],\n");
         buf_append(&g_steps_buf, "              \"values\": [\n");
-        int row_count = 0;
-        for (ITG k = start; k < end; k++) {
-          ITG node = is_all ? (k + 1) : ialset[k];
-          if (node <= 0 || node > nk) continue;
-          if (row_count > 0) buf_append(&g_steps_buf, ",\n");
+        for (ITG k = 0; k < node_count; k++) {
+          ITG node = nodes[k];
+          if (k > 0) buf_append(&g_steps_buf, ",\n");
           buf_append(&g_steps_buf, "                [");
           buf_print_float(&g_steps_buf, v[mt * (node - 1) + 1]); buf_append(&g_steps_buf, ", ");
           buf_print_float(&g_steps_buf, v[mt * (node - 1) + 2]); buf_append(&g_steps_buf, ", ");
           buf_print_float(&g_steps_buf, v[mt * (node - 1) + 3]);
           buf_append(&g_steps_buf, "]");
-          row_count++;
         }
         buf_append(&g_steps_buf, "\n              ]\n");
       } else if (strcmp(label, "RF") == 0 && fn) {
         buf_append(&g_steps_buf, "              \"components\": [\"fx\", \"fy\", \"fz\"],\n");
         buf_append(&g_steps_buf, "              \"values\": [\n");
         double rftot[3] = {0.0, 0.0, 0.0};
-        int row_count = 0;
-        for (ITG k = start; k < end; k++) {
-          ITG node = is_all ? (k + 1) : ialset[k];
-          if (node <= 0 || node > nk) continue;
-          if (row_count > 0) buf_append(&g_steps_buf, ",\n");
+        for (ITG k = 0; k < node_count; k++) {
+          ITG node = nodes[k];
+          if (k > 0) buf_append(&g_steps_buf, ",\n");
           double fx = fn[mt * (node - 1) + 1];
           double fy = fn[mt * (node - 1) + 2];
           double fz = fn[mt * (node - 1) + 3];
@@ -422,7 +460,6 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
           buf_print_float(&g_steps_buf, fy); buf_append(&g_steps_buf, ", ");
           buf_print_float(&g_steps_buf, fz);
           buf_append(&g_steps_buf, "]");
-          row_count++;
         }
         buf_append(&g_steps_buf, "\n              ],\n");
         buf_append(&g_steps_buf, "              \"total\": [");
@@ -433,20 +470,18 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
       } else if ((strcmp(label, "NT") == 0 || strcmp(label, "HGN") == 0) && v) {
         buf_printf(&g_steps_buf, "              \"components\": [\"%s\"],\n", label);
         buf_append(&g_steps_buf, "              \"values\": [\n");
-        int row_count = 0;
-        for (ITG k = start; k < end; k++) {
-          ITG node = is_all ? (k + 1) : ialset[k];
-          if (node <= 0 || node > nk) continue;
-          if (row_count > 0) buf_append(&g_steps_buf, ",\n");
+        for (ITG k = 0; k < node_count; k++) {
+          ITG node = nodes[k];
+          if (k > 0) buf_append(&g_steps_buf, ",\n");
           buf_append(&g_steps_buf, "                [");
           buf_print_float(&g_steps_buf, v[mt * (node - 1)]);
           buf_append(&g_steps_buf, "]");
-          row_count++;
         }
         buf_append(&g_steps_buf, "\n              ]\n");
       }
 
       buf_append(&g_steps_buf, "            }");
+      free(nodes);
     }
     /* Check for Element Output (S, E, ENER) */
     else if (strcmp(label, "S") == 0 && stx) {
@@ -461,18 +496,14 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
       buf_printf(&g_steps_buf, "            \"%s_%s\": {\n", setname, label);
       buf_printf(&g_steps_buf, "              \"set\": \"%s\",\n", setname);
       buf_printf(&g_steps_buf, "              \"field\": \"%s\",\n", label);
-      buf_append(&g_steps_buf, "              \"components\": [\"sxx\", \"syy\", \"szz\", \"sxy\", \"syz\", \"szx\"],\n");
+      buf_append(&g_steps_buf, "              \"components\": [\"sxx\", \"syy\", \"szz\", \"sxy\", \"sxz\", \"syz\"],\n");
       buf_append(&g_steps_buf, "              \"values\": [\n");
 
-      ITG start = (iset >= 0) ? istartset[iset] - 1 : 0;
-      ITG end = (iset >= 0) ? iendset[iset] : ne;
-      int is_all = (iset < 0);
-
-      int elem_count = 0;
-      for (ITG k = start; k < end; k++) {
-        ITG elem = is_all ? (k + 1) : ialset[k];
-        if (elem <= 0 || elem > ne) continue;
-        if (elem_count > 0) buf_append(&g_steps_buf, ",\n");
+      ITG *elements = NULL;
+      ITG elem_count = expand_set(iset, istartset, iendset, ialset, ne, &elements);
+      for (ITG k = 0; k < elem_count; k++) {
+        ITG elem = elements[k];
+        if (k > 0) buf_append(&g_steps_buf, ",\n");
 
         ITG idx = 6 * mi[0] * (elem - 1);
         buf_printf(&g_steps_buf, "                {\"element\": %d, \"s\": [", (int)elem);
@@ -483,8 +514,8 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
         buf_print_float(&g_steps_buf, stx[idx+4]); buf_append(&g_steps_buf, ", ");
         buf_print_float(&g_steps_buf, stx[idx+5]);
         buf_append(&g_steps_buf, "]}");
-        elem_count++;
       }
+      free(elements);
       buf_append(&g_steps_buf, "\n              ]\n            }");
     }
   }

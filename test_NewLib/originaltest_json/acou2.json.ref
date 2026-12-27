@@ -91,10 +91,10 @@
         {
           "increment_number": 0,
           "step_time": 5.0,
-          "total_time": 0.0,
+          "total_time": 5.0,
           "node_sets": {
-            "MIDN_NT": {
-              "set": "MIDN",
+            "MID_NT": {
+              "set": "MID",
               "field": "NT",
               "nodes": [
                 117

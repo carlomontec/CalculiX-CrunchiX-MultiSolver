@@ -24,10 +24,10 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "node_sets": {
-            "GLOBALN_U": {
-              "set": "GLOBALN",
+            "GLOBAL_U": {
+              "set": "GLOBAL",
               "field": "U",
               "nodes": [
                 1,
@@ -135,8 +135,8 @@
                 ]
               ]
             },
-            "GLOBALN_RF": {
-              "set": "GLOBALN",
+            "GLOBAL_RF": {
+              "set": "GLOBAL",
               "field": "RF",
               "nodes": [
                 1,
@@ -251,16 +251,16 @@
             }
           },
           "element_sets": {
-            "OUT_CONTE_S": {
-              "set": "OUT_CONTE",
+            "OUT_CONT_S": {
+              "set": "OUT_CONT",
               "field": "S",
               "components": [
                 "sxx",
                 "syy",
                 "szz",
                 "sxy",
-                "syz",
-                "szx"
+                "sxz",
+                "syz"
               ],
               "values": [
                 {

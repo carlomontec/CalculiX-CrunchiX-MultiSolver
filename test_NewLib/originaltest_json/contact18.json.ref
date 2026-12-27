@@ -29,7 +29,7 @@
         {
           "increment_number": 296,
           "step_time": 2e-06,
-          "total_time": 1e-20,
+          "total_time": 2e-06,
           "energy": {
             "kinetic": 0.00045521243076,
             "internal": 4.3992203037e-06,

@@ -53,10 +53,10 @@
         {
           "increment_number": 1,
           "step_time": 1e-07,
-          "total_time": 0.0,
+          "total_time": 1e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -79,10 +79,10 @@
         {
           "increment_number": 2,
           "step_time": 2e-07,
-          "total_time": 0.0,
+          "total_time": 2e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -105,10 +105,10 @@
         {
           "increment_number": 3,
           "step_time": 3e-07,
-          "total_time": 0.0,
+          "total_time": 3e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -131,10 +131,10 @@
         {
           "increment_number": 4,
           "step_time": 4e-07,
-          "total_time": 0.0,
+          "total_time": 4e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -157,10 +157,10 @@
         {
           "increment_number": 5,
           "step_time": 5e-07,
-          "total_time": 0.0,
+          "total_time": 5e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -183,10 +183,10 @@
         {
           "increment_number": 6,
           "step_time": 6e-07,
-          "total_time": 0.0,
+          "total_time": 6e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -209,10 +209,10 @@
         {
           "increment_number": 7,
           "step_time": 7e-07,
-          "total_time": 0.0,
+          "total_time": 7e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -235,10 +235,10 @@
         {
           "increment_number": 8,
           "step_time": 8e-07,
-          "total_time": 0.0,
+          "total_time": 8e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -261,10 +261,10 @@
         {
           "increment_number": 9,
           "step_time": 9e-07,
-          "total_time": 0.0,
+          "total_time": 9e-07,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -287,10 +287,10 @@
         {
           "increment_number": 10,
           "step_time": 1e-06,
-          "total_time": 0.0,
+          "total_time": 1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -313,10 +313,10 @@
         {
           "increment_number": 11,
           "step_time": 1.1e-06,
-          "total_time": 0.0,
+          "total_time": 1.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -339,10 +339,10 @@
         {
           "increment_number": 12,
           "step_time": 1.2e-06,
-          "total_time": 0.0,
+          "total_time": 1.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -365,10 +365,10 @@
         {
           "increment_number": 13,
           "step_time": 1.3e-06,
-          "total_time": 0.0,
+          "total_time": 1.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -391,10 +391,10 @@
         {
           "increment_number": 14,
           "step_time": 1.4e-06,
-          "total_time": 0.0,
+          "total_time": 1.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -417,10 +417,10 @@
         {
           "increment_number": 15,
           "step_time": 1.5e-06,
-          "total_time": 0.0,
+          "total_time": 1.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -443,10 +443,10 @@
         {
           "increment_number": 16,
           "step_time": 1.6e-06,
-          "total_time": 0.0,
+          "total_time": 1.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -469,10 +469,10 @@
         {
           "increment_number": 17,
           "step_time": 1.7e-06,
-          "total_time": 0.0,
+          "total_time": 1.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -495,10 +495,10 @@
         {
           "increment_number": 18,
           "step_time": 1.8e-06,
-          "total_time": 0.0,
+          "total_time": 1.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -521,10 +521,10 @@
         {
           "increment_number": 19,
           "step_time": 1.9e-06,
-          "total_time": 0.0,
+          "total_time": 1.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -547,10 +547,10 @@
         {
           "increment_number": 20,
           "step_time": 2e-06,
-          "total_time": 0.0,
+          "total_time": 2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -573,10 +573,10 @@
         {
           "increment_number": 21,
           "step_time": 2.1e-06,
-          "total_time": 0.0,
+          "total_time": 2.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -599,10 +599,10 @@
         {
           "increment_number": 22,
           "step_time": 2.2e-06,
-          "total_time": 0.0,
+          "total_time": 2.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -625,10 +625,10 @@
         {
           "increment_number": 23,
           "step_time": 2.3e-06,
-          "total_time": 0.0,
+          "total_time": 2.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -651,10 +651,10 @@
         {
           "increment_number": 24,
           "step_time": 2.4e-06,
-          "total_time": 0.0,
+          "total_time": 2.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -677,10 +677,10 @@
         {
           "increment_number": 25,
           "step_time": 2.5e-06,
-          "total_time": 0.0,
+          "total_time": 2.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -703,10 +703,10 @@
         {
           "increment_number": 26,
           "step_time": 2.6e-06,
-          "total_time": 0.0,
+          "total_time": 2.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -729,10 +729,10 @@
         {
           "increment_number": 27,
           "step_time": 2.7e-06,
-          "total_time": 0.0,
+          "total_time": 2.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -755,10 +755,10 @@
         {
           "increment_number": 28,
           "step_time": 2.8e-06,
-          "total_time": 0.0,
+          "total_time": 2.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -781,10 +781,10 @@
         {
           "increment_number": 29,
           "step_time": 2.9e-06,
-          "total_time": 0.0,
+          "total_time": 2.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -807,10 +807,10 @@
         {
           "increment_number": 30,
           "step_time": 3e-06,
-          "total_time": 0.0,
+          "total_time": 3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -833,10 +833,10 @@
         {
           "increment_number": 31,
           "step_time": 3.1e-06,
-          "total_time": 0.0,
+          "total_time": 3.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -859,10 +859,10 @@
         {
           "increment_number": 32,
           "step_time": 3.2e-06,
-          "total_time": 0.0,
+          "total_time": 3.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -885,10 +885,10 @@
         {
           "increment_number": 33,
           "step_time": 3.3e-06,
-          "total_time": 0.0,
+          "total_time": 3.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -911,10 +911,10 @@
         {
           "increment_number": 34,
           "step_time": 3.4e-06,
-          "total_time": 0.0,
+          "total_time": 3.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -937,10 +937,10 @@
         {
           "increment_number": 35,
           "step_time": 3.5e-06,
-          "total_time": 0.0,
+          "total_time": 3.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -963,10 +963,10 @@
         {
           "increment_number": 36,
           "step_time": 3.6e-06,
-          "total_time": 0.0,
+          "total_time": 3.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -989,10 +989,10 @@
         {
           "increment_number": 37,
           "step_time": 3.7e-06,
-          "total_time": 0.0,
+          "total_time": 3.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1015,10 +1015,10 @@
         {
           "increment_number": 38,
           "step_time": 3.8e-06,
-          "total_time": 0.0,
+          "total_time": 3.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1041,10 +1041,10 @@
         {
           "increment_number": 39,
           "step_time": 3.9e-06,
-          "total_time": 0.0,
+          "total_time": 3.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1067,10 +1067,10 @@
         {
           "increment_number": 40,
           "step_time": 4e-06,
-          "total_time": 0.0,
+          "total_time": 4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1093,10 +1093,10 @@
         {
           "increment_number": 41,
           "step_time": 4.1e-06,
-          "total_time": 0.0,
+          "total_time": 4.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1119,10 +1119,10 @@
         {
           "increment_number": 42,
           "step_time": 4.2e-06,
-          "total_time": 0.0,
+          "total_time": 4.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1145,10 +1145,10 @@
         {
           "increment_number": 43,
           "step_time": 4.3e-06,
-          "total_time": 0.0,
+          "total_time": 4.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1171,10 +1171,10 @@
         {
           "increment_number": 44,
           "step_time": 4.4e-06,
-          "total_time": 0.0,
+          "total_time": 4.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1197,10 +1197,10 @@
         {
           "increment_number": 45,
           "step_time": 4.5e-06,
-          "total_time": 0.0,
+          "total_time": 4.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1223,10 +1223,10 @@
         {
           "increment_number": 46,
           "step_time": 4.6e-06,
-          "total_time": 0.0,
+          "total_time": 4.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1249,10 +1249,10 @@
         {
           "increment_number": 47,
           "step_time": 4.7e-06,
-          "total_time": 0.0,
+          "total_time": 4.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1275,10 +1275,10 @@
         {
           "increment_number": 48,
           "step_time": 4.8e-06,
-          "total_time": 0.0,
+          "total_time": 4.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1301,10 +1301,10 @@
         {
           "increment_number": 49,
           "step_time": 4.9e-06,
-          "total_time": 0.0,
+          "total_time": 4.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1327,10 +1327,10 @@
         {
           "increment_number": 50,
           "step_time": 5e-06,
-          "total_time": 0.0,
+          "total_time": 5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1353,10 +1353,10 @@
         {
           "increment_number": 51,
           "step_time": 5.1e-06,
-          "total_time": 0.0,
+          "total_time": 5.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1379,10 +1379,10 @@
         {
           "increment_number": 52,
           "step_time": 5.2e-06,
-          "total_time": 0.0,
+          "total_time": 5.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1405,10 +1405,10 @@
         {
           "increment_number": 53,
           "step_time": 5.3e-06,
-          "total_time": 0.0,
+          "total_time": 5.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1431,10 +1431,10 @@
         {
           "increment_number": 54,
           "step_time": 5.4e-06,
-          "total_time": 0.0,
+          "total_time": 5.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1457,10 +1457,10 @@
         {
           "increment_number": 55,
           "step_time": 5.5e-06,
-          "total_time": 0.0,
+          "total_time": 5.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1483,10 +1483,10 @@
         {
           "increment_number": 56,
           "step_time": 5.6e-06,
-          "total_time": 0.0,
+          "total_time": 5.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1509,10 +1509,10 @@
         {
           "increment_number": 57,
           "step_time": 5.7e-06,
-          "total_time": 0.0,
+          "total_time": 5.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1535,10 +1535,10 @@
         {
           "increment_number": 58,
           "step_time": 5.8e-06,
-          "total_time": 0.0,
+          "total_time": 5.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1561,10 +1561,10 @@
         {
           "increment_number": 59,
           "step_time": 5.9e-06,
-          "total_time": 0.0,
+          "total_time": 5.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1587,10 +1587,10 @@
         {
           "increment_number": 60,
           "step_time": 6e-06,
-          "total_time": 0.0,
+          "total_time": 6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1613,10 +1613,10 @@
         {
           "increment_number": 61,
           "step_time": 6.1e-06,
-          "total_time": 0.0,
+          "total_time": 6.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1639,10 +1639,10 @@
         {
           "increment_number": 62,
           "step_time": 6.2e-06,
-          "total_time": 0.0,
+          "total_time": 6.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1665,10 +1665,10 @@
         {
           "increment_number": 63,
           "step_time": 6.3e-06,
-          "total_time": 0.0,
+          "total_time": 6.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1691,10 +1691,10 @@
         {
           "increment_number": 64,
           "step_time": 6.4e-06,
-          "total_time": 0.0,
+          "total_time": 6.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1717,10 +1717,10 @@
         {
           "increment_number": 65,
           "step_time": 6.5e-06,
-          "total_time": 0.0,
+          "total_time": 6.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1743,10 +1743,10 @@
         {
           "increment_number": 66,
           "step_time": 6.6e-06,
-          "total_time": 0.0,
+          "total_time": 6.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1769,10 +1769,10 @@
         {
           "increment_number": 67,
           "step_time": 6.7e-06,
-          "total_time": 0.0,
+          "total_time": 6.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1795,10 +1795,10 @@
         {
           "increment_number": 68,
           "step_time": 6.8e-06,
-          "total_time": 0.0,
+          "total_time": 6.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1821,10 +1821,10 @@
         {
           "increment_number": 69,
           "step_time": 6.9e-06,
-          "total_time": 0.0,
+          "total_time": 6.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1847,10 +1847,10 @@
         {
           "increment_number": 70,
           "step_time": 7e-06,
-          "total_time": 0.0,
+          "total_time": 7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1873,10 +1873,10 @@
         {
           "increment_number": 71,
           "step_time": 7.1e-06,
-          "total_time": 0.0,
+          "total_time": 7.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1899,10 +1899,10 @@
         {
           "increment_number": 72,
           "step_time": 7.2e-06,
-          "total_time": 0.0,
+          "total_time": 7.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1925,10 +1925,10 @@
         {
           "increment_number": 73,
           "step_time": 7.3e-06,
-          "total_time": 0.0,
+          "total_time": 7.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1951,10 +1951,10 @@
         {
           "increment_number": 74,
           "step_time": 7.4e-06,
-          "total_time": 0.0,
+          "total_time": 7.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -1977,10 +1977,10 @@
         {
           "increment_number": 75,
           "step_time": 7.5e-06,
-          "total_time": 0.0,
+          "total_time": 7.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2003,10 +2003,10 @@
         {
           "increment_number": 76,
           "step_time": 7.6e-06,
-          "total_time": 0.0,
+          "total_time": 7.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2029,10 +2029,10 @@
         {
           "increment_number": 77,
           "step_time": 7.7e-06,
-          "total_time": 0.0,
+          "total_time": 7.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2055,10 +2055,10 @@
         {
           "increment_number": 78,
           "step_time": 7.8e-06,
-          "total_time": 0.0,
+          "total_time": 7.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2081,10 +2081,10 @@
         {
           "increment_number": 79,
           "step_time": 7.9e-06,
-          "total_time": 0.0,
+          "total_time": 7.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2107,10 +2107,10 @@
         {
           "increment_number": 80,
           "step_time": 8e-06,
-          "total_time": 0.0,
+          "total_time": 8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2133,10 +2133,10 @@
         {
           "increment_number": 81,
           "step_time": 8.1e-06,
-          "total_time": 0.0,
+          "total_time": 8.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2159,10 +2159,10 @@
         {
           "increment_number": 82,
           "step_time": 8.2e-06,
-          "total_time": 0.0,
+          "total_time": 8.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2185,10 +2185,10 @@
         {
           "increment_number": 83,
           "step_time": 8.3e-06,
-          "total_time": 0.0,
+          "total_time": 8.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2211,10 +2211,10 @@
         {
           "increment_number": 84,
           "step_time": 8.4e-06,
-          "total_time": 0.0,
+          "total_time": 8.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2237,10 +2237,10 @@
         {
           "increment_number": 85,
           "step_time": 8.5e-06,
-          "total_time": 0.0,
+          "total_time": 8.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2263,10 +2263,10 @@
         {
           "increment_number": 86,
           "step_time": 8.6e-06,
-          "total_time": 0.0,
+          "total_time": 8.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2289,10 +2289,10 @@
         {
           "increment_number": 87,
           "step_time": 8.7e-06,
-          "total_time": 0.0,
+          "total_time": 8.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2315,10 +2315,10 @@
         {
           "increment_number": 88,
           "step_time": 8.8e-06,
-          "total_time": 0.0,
+          "total_time": 8.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2341,10 +2341,10 @@
         {
           "increment_number": 89,
           "step_time": 8.9e-06,
-          "total_time": 0.0,
+          "total_time": 8.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2367,10 +2367,10 @@
         {
           "increment_number": 90,
           "step_time": 9e-06,
-          "total_time": 0.0,
+          "total_time": 9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2393,10 +2393,10 @@
         {
           "increment_number": 91,
           "step_time": 9.1e-06,
-          "total_time": 0.0,
+          "total_time": 9.1e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2419,10 +2419,10 @@
         {
           "increment_number": 92,
           "step_time": 9.2e-06,
-          "total_time": 0.0,
+          "total_time": 9.2e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2445,10 +2445,10 @@
         {
           "increment_number": 93,
           "step_time": 9.3e-06,
-          "total_time": 0.0,
+          "total_time": 9.3e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2471,10 +2471,10 @@
         {
           "increment_number": 94,
           "step_time": 9.4e-06,
-          "total_time": 0.0,
+          "total_time": 9.4e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2497,10 +2497,10 @@
         {
           "increment_number": 95,
           "step_time": 9.5e-06,
-          "total_time": 0.0,
+          "total_time": 9.5e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2523,10 +2523,10 @@
         {
           "increment_number": 96,
           "step_time": 9.6e-06,
-          "total_time": 0.0,
+          "total_time": 9.6e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2549,10 +2549,10 @@
         {
           "increment_number": 97,
           "step_time": 9.7e-06,
-          "total_time": 0.0,
+          "total_time": 9.7e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2575,10 +2575,10 @@
         {
           "increment_number": 98,
           "step_time": 9.8e-06,
-          "total_time": 0.0,
+          "total_time": 9.8e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2601,10 +2601,10 @@
         {
           "increment_number": 99,
           "step_time": 9.9e-06,
-          "total_time": 0.0,
+          "total_time": 9.9e-06,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2627,10 +2627,10 @@
         {
           "increment_number": 100,
           "step_time": 1e-05,
-          "total_time": 0.0,
+          "total_time": 1e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2653,10 +2653,10 @@
         {
           "increment_number": 101,
           "step_time": 1.01e-05,
-          "total_time": 0.0,
+          "total_time": 1.01e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2679,10 +2679,10 @@
         {
           "increment_number": 102,
           "step_time": 1.02e-05,
-          "total_time": 0.0,
+          "total_time": 1.02e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2705,10 +2705,10 @@
         {
           "increment_number": 103,
           "step_time": 1.03e-05,
-          "total_time": 0.0,
+          "total_time": 1.03e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2731,10 +2731,10 @@
         {
           "increment_number": 104,
           "step_time": 1.04e-05,
-          "total_time": 0.0,
+          "total_time": 1.04e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2757,10 +2757,10 @@
         {
           "increment_number": 105,
           "step_time": 1.05e-05,
-          "total_time": 0.0,
+          "total_time": 1.05e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2783,10 +2783,10 @@
         {
           "increment_number": 106,
           "step_time": 1.06e-05,
-          "total_time": 0.0,
+          "total_time": 1.06e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2809,10 +2809,10 @@
         {
           "increment_number": 107,
           "step_time": 1.07e-05,
-          "total_time": 0.0,
+          "total_time": 1.07e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2835,10 +2835,10 @@
         {
           "increment_number": 108,
           "step_time": 1.08e-05,
-          "total_time": 0.0,
+          "total_time": 1.08e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2861,10 +2861,10 @@
         {
           "increment_number": 109,
           "step_time": 1.09e-05,
-          "total_time": 0.0,
+          "total_time": 1.09e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2887,10 +2887,10 @@
         {
           "increment_number": 110,
           "step_time": 1.1e-05,
-          "total_time": 0.0,
+          "total_time": 1.1e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2913,10 +2913,10 @@
         {
           "increment_number": 111,
           "step_time": 1.11e-05,
-          "total_time": 0.0,
+          "total_time": 1.11e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2939,10 +2939,10 @@
         {
           "increment_number": 112,
           "step_time": 1.12e-05,
-          "total_time": 0.0,
+          "total_time": 1.12e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2965,10 +2965,10 @@
         {
           "increment_number": 113,
           "step_time": 1.13e-05,
-          "total_time": 0.0,
+          "total_time": 1.13e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -2991,10 +2991,10 @@
         {
           "increment_number": 114,
           "step_time": 1.14e-05,
-          "total_time": 0.0,
+          "total_time": 1.14e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3017,10 +3017,10 @@
         {
           "increment_number": 115,
           "step_time": 1.15e-05,
-          "total_time": 0.0,
+          "total_time": 1.15e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3043,10 +3043,10 @@
         {
           "increment_number": 116,
           "step_time": 1.16e-05,
-          "total_time": 0.0,
+          "total_time": 1.16e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3069,10 +3069,10 @@
         {
           "increment_number": 117,
           "step_time": 1.17e-05,
-          "total_time": 0.0,
+          "total_time": 1.17e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3095,10 +3095,10 @@
         {
           "increment_number": 118,
           "step_time": 1.18e-05,
-          "total_time": 0.0,
+          "total_time": 1.18e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3121,10 +3121,10 @@
         {
           "increment_number": 119,
           "step_time": 1.19e-05,
-          "total_time": 0.0,
+          "total_time": 1.19e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3147,10 +3147,10 @@
         {
           "increment_number": 120,
           "step_time": 1.2e-05,
-          "total_time": 0.0,
+          "total_time": 1.2e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3173,10 +3173,10 @@
         {
           "increment_number": 121,
           "step_time": 1.21e-05,
-          "total_time": 0.0,
+          "total_time": 1.21e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3199,10 +3199,10 @@
         {
           "increment_number": 122,
           "step_time": 1.22e-05,
-          "total_time": 0.0,
+          "total_time": 1.22e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3225,10 +3225,10 @@
         {
           "increment_number": 123,
           "step_time": 1.23e-05,
-          "total_time": 0.0,
+          "total_time": 1.23e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3251,10 +3251,10 @@
         {
           "increment_number": 124,
           "step_time": 1.24e-05,
-          "total_time": 0.0,
+          "total_time": 1.24e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3277,10 +3277,10 @@
         {
           "increment_number": 125,
           "step_time": 1.25e-05,
-          "total_time": 0.0,
+          "total_time": 1.25e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3303,10 +3303,10 @@
         {
           "increment_number": 126,
           "step_time": 1.26e-05,
-          "total_time": 0.0,
+          "total_time": 1.26e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3329,10 +3329,10 @@
         {
           "increment_number": 127,
           "step_time": 1.27e-05,
-          "total_time": 0.0,
+          "total_time": 1.27e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3355,10 +3355,10 @@
         {
           "increment_number": 128,
           "step_time": 1.28e-05,
-          "total_time": 0.0,
+          "total_time": 1.28e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3381,10 +3381,10 @@
         {
           "increment_number": 129,
           "step_time": 1.29e-05,
-          "total_time": 0.0,
+          "total_time": 1.29e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3407,10 +3407,10 @@
         {
           "increment_number": 130,
           "step_time": 1.3e-05,
-          "total_time": 0.0,
+          "total_time": 1.3e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3433,10 +3433,10 @@
         {
           "increment_number": 131,
           "step_time": 1.31e-05,
-          "total_time": 0.0,
+          "total_time": 1.31e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3459,10 +3459,10 @@
         {
           "increment_number": 132,
           "step_time": 1.32e-05,
-          "total_time": 0.0,
+          "total_time": 1.32e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3485,10 +3485,10 @@
         {
           "increment_number": 133,
           "step_time": 1.33e-05,
-          "total_time": 0.0,
+          "total_time": 1.33e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3511,10 +3511,10 @@
         {
           "increment_number": 134,
           "step_time": 1.34e-05,
-          "total_time": 0.0,
+          "total_time": 1.34e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3537,10 +3537,10 @@
         {
           "increment_number": 135,
           "step_time": 1.35e-05,
-          "total_time": 0.0,
+          "total_time": 1.35e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3563,10 +3563,10 @@
         {
           "increment_number": 136,
           "step_time": 1.36e-05,
-          "total_time": 0.0,
+          "total_time": 1.36e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3589,10 +3589,10 @@
         {
           "increment_number": 137,
           "step_time": 1.37e-05,
-          "total_time": 0.0,
+          "total_time": 1.37e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3615,10 +3615,10 @@
         {
           "increment_number": 138,
           "step_time": 1.38e-05,
-          "total_time": 0.0,
+          "total_time": 1.38e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3641,10 +3641,10 @@
         {
           "increment_number": 139,
           "step_time": 1.39e-05,
-          "total_time": 0.0,
+          "total_time": 1.39e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3667,10 +3667,10 @@
         {
           "increment_number": 140,
           "step_time": 1.4e-05,
-          "total_time": 0.0,
+          "total_time": 1.4e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3693,10 +3693,10 @@
         {
           "increment_number": 141,
           "step_time": 1.41e-05,
-          "total_time": 0.0,
+          "total_time": 1.41e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3719,10 +3719,10 @@
         {
           "increment_number": 142,
           "step_time": 1.42e-05,
-          "total_time": 0.0,
+          "total_time": 1.42e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3745,10 +3745,10 @@
         {
           "increment_number": 143,
           "step_time": 1.43e-05,
-          "total_time": 0.0,
+          "total_time": 1.43e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3771,10 +3771,10 @@
         {
           "increment_number": 144,
           "step_time": 1.44e-05,
-          "total_time": 0.0,
+          "total_time": 1.44e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3797,10 +3797,10 @@
         {
           "increment_number": 145,
           "step_time": 1.45e-05,
-          "total_time": 0.0,
+          "total_time": 1.45e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3823,10 +3823,10 @@
         {
           "increment_number": 146,
           "step_time": 1.46e-05,
-          "total_time": 0.0,
+          "total_time": 1.46e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3849,10 +3849,10 @@
         {
           "increment_number": 147,
           "step_time": 1.47e-05,
-          "total_time": 0.0,
+          "total_time": 1.47e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3875,10 +3875,10 @@
         {
           "increment_number": 148,
           "step_time": 1.48e-05,
-          "total_time": 0.0,
+          "total_time": 1.48e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3901,10 +3901,10 @@
         {
           "increment_number": 149,
           "step_time": 1.49e-05,
-          "total_time": 0.0,
+          "total_time": 1.49e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3927,10 +3927,10 @@
         {
           "increment_number": 150,
           "step_time": 1.5e-05,
-          "total_time": 0.0,
+          "total_time": 1.5e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3953,10 +3953,10 @@
         {
           "increment_number": 151,
           "step_time": 1.51e-05,
-          "total_time": 0.0,
+          "total_time": 1.51e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -3979,10 +3979,10 @@
         {
           "increment_number": 152,
           "step_time": 1.52e-05,
-          "total_time": 0.0,
+          "total_time": 1.52e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4005,10 +4005,10 @@
         {
           "increment_number": 153,
           "step_time": 1.53e-05,
-          "total_time": 0.0,
+          "total_time": 1.53e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4031,10 +4031,10 @@
         {
           "increment_number": 154,
           "step_time": 1.54e-05,
-          "total_time": 0.0,
+          "total_time": 1.54e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4057,10 +4057,10 @@
         {
           "increment_number": 155,
           "step_time": 1.55e-05,
-          "total_time": 0.0,
+          "total_time": 1.55e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4083,10 +4083,10 @@
         {
           "increment_number": 156,
           "step_time": 1.56e-05,
-          "total_time": 0.0,
+          "total_time": 1.56e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4109,10 +4109,10 @@
         {
           "increment_number": 157,
           "step_time": 1.57e-05,
-          "total_time": 0.0,
+          "total_time": 1.57e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4135,10 +4135,10 @@
         {
           "increment_number": 158,
           "step_time": 1.58e-05,
-          "total_time": 0.0,
+          "total_time": 1.58e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4161,10 +4161,10 @@
         {
           "increment_number": 159,
           "step_time": 1.59e-05,
-          "total_time": 0.0,
+          "total_time": 1.59e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4187,10 +4187,10 @@
         {
           "increment_number": 160,
           "step_time": 1.6e-05,
-          "total_time": 0.0,
+          "total_time": 1.6e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4213,10 +4213,10 @@
         {
           "increment_number": 161,
           "step_time": 1.61e-05,
-          "total_time": 0.0,
+          "total_time": 1.61e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4239,10 +4239,10 @@
         {
           "increment_number": 162,
           "step_time": 1.62e-05,
-          "total_time": 0.0,
+          "total_time": 1.62e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4265,10 +4265,10 @@
         {
           "increment_number": 163,
           "step_time": 1.63e-05,
-          "total_time": 0.0,
+          "total_time": 1.63e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4291,10 +4291,10 @@
         {
           "increment_number": 164,
           "step_time": 1.64e-05,
-          "total_time": 0.0,
+          "total_time": 1.64e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4317,10 +4317,10 @@
         {
           "increment_number": 165,
           "step_time": 1.65e-05,
-          "total_time": 0.0,
+          "total_time": 1.65e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4343,10 +4343,10 @@
         {
           "increment_number": 166,
           "step_time": 1.66e-05,
-          "total_time": 0.0,
+          "total_time": 1.66e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4369,10 +4369,10 @@
         {
           "increment_number": 167,
           "step_time": 1.67e-05,
-          "total_time": 0.0,
+          "total_time": 1.67e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4395,10 +4395,10 @@
         {
           "increment_number": 168,
           "step_time": 1.68e-05,
-          "total_time": 0.0,
+          "total_time": 1.68e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4421,10 +4421,10 @@
         {
           "increment_number": 169,
           "step_time": 1.69e-05,
-          "total_time": 0.0,
+          "total_time": 1.69e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4447,10 +4447,10 @@
         {
           "increment_number": 170,
           "step_time": 1.7e-05,
-          "total_time": 0.0,
+          "total_time": 1.7e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4473,10 +4473,10 @@
         {
           "increment_number": 171,
           "step_time": 1.71e-05,
-          "total_time": 0.0,
+          "total_time": 1.71e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4499,10 +4499,10 @@
         {
           "increment_number": 172,
           "step_time": 1.72e-05,
-          "total_time": 0.0,
+          "total_time": 1.72e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4525,10 +4525,10 @@
         {
           "increment_number": 173,
           "step_time": 1.73e-05,
-          "total_time": 0.0,
+          "total_time": 1.73e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4551,10 +4551,10 @@
         {
           "increment_number": 174,
           "step_time": 1.74e-05,
-          "total_time": 0.0,
+          "total_time": 1.74e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4577,10 +4577,10 @@
         {
           "increment_number": 175,
           "step_time": 1.75e-05,
-          "total_time": 0.0,
+          "total_time": 1.75e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4603,10 +4603,10 @@
         {
           "increment_number": 176,
           "step_time": 1.76e-05,
-          "total_time": 0.0,
+          "total_time": 1.76e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4629,10 +4629,10 @@
         {
           "increment_number": 177,
           "step_time": 1.77e-05,
-          "total_time": 0.0,
+          "total_time": 1.77e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4655,10 +4655,10 @@
         {
           "increment_number": 178,
           "step_time": 1.78e-05,
-          "total_time": 0.0,
+          "total_time": 1.78e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4681,10 +4681,10 @@
         {
           "increment_number": 179,
           "step_time": 1.79e-05,
-          "total_time": 0.0,
+          "total_time": 1.79e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4707,10 +4707,10 @@
         {
           "increment_number": 180,
           "step_time": 1.8e-05,
-          "total_time": 0.0,
+          "total_time": 1.8e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4733,10 +4733,10 @@
         {
           "increment_number": 181,
           "step_time": 1.81e-05,
-          "total_time": 0.0,
+          "total_time": 1.81e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4759,10 +4759,10 @@
         {
           "increment_number": 182,
           "step_time": 1.82e-05,
-          "total_time": 0.0,
+          "total_time": 1.82e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4785,10 +4785,10 @@
         {
           "increment_number": 183,
           "step_time": 1.83e-05,
-          "total_time": 0.0,
+          "total_time": 1.83e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4811,10 +4811,10 @@
         {
           "increment_number": 184,
           "step_time": 1.84e-05,
-          "total_time": 0.0,
+          "total_time": 1.84e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4837,10 +4837,10 @@
         {
           "increment_number": 185,
           "step_time": 1.85e-05,
-          "total_time": 0.0,
+          "total_time": 1.85e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4863,10 +4863,10 @@
         {
           "increment_number": 186,
           "step_time": 1.86e-05,
-          "total_time": 0.0,
+          "total_time": 1.86e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4889,10 +4889,10 @@
         {
           "increment_number": 187,
           "step_time": 1.87e-05,
-          "total_time": 0.0,
+          "total_time": 1.87e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4915,10 +4915,10 @@
         {
           "increment_number": 188,
           "step_time": 1.88e-05,
-          "total_time": 0.0,
+          "total_time": 1.88e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4941,10 +4941,10 @@
         {
           "increment_number": 189,
           "step_time": 1.89e-05,
-          "total_time": 0.0,
+          "total_time": 1.89e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4967,10 +4967,10 @@
         {
           "increment_number": 190,
           "step_time": 1.9e-05,
-          "total_time": 0.0,
+          "total_time": 1.9e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -4993,10 +4993,10 @@
         {
           "increment_number": 191,
           "step_time": 1.91e-05,
-          "total_time": 0.0,
+          "total_time": 1.91e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5019,10 +5019,10 @@
         {
           "increment_number": 192,
           "step_time": 1.92e-05,
-          "total_time": 0.0,
+          "total_time": 1.92e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5045,10 +5045,10 @@
         {
           "increment_number": 193,
           "step_time": 1.93e-05,
-          "total_time": 0.0,
+          "total_time": 1.93e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5071,10 +5071,10 @@
         {
           "increment_number": 194,
           "step_time": 1.94e-05,
-          "total_time": 0.0,
+          "total_time": 1.94e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5097,10 +5097,10 @@
         {
           "increment_number": 195,
           "step_time": 1.95e-05,
-          "total_time": 0.0,
+          "total_time": 1.95e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5123,10 +5123,10 @@
         {
           "increment_number": 196,
           "step_time": 1.96e-05,
-          "total_time": 0.0,
+          "total_time": 1.96e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5149,10 +5149,10 @@
         {
           "increment_number": 197,
           "step_time": 1.97e-05,
-          "total_time": 0.0,
+          "total_time": 1.97e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5175,10 +5175,10 @@
         {
           "increment_number": 198,
           "step_time": 1.98e-05,
-          "total_time": 0.0,
+          "total_time": 1.98e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5201,10 +5201,10 @@
         {
           "increment_number": 199,
           "step_time": 1.99e-05,
-          "total_time": 0.0,
+          "total_time": 1.99e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2
@@ -5227,10 +5227,10 @@
         {
           "increment_number": 200,
           "step_time": 2e-05,
-          "total_time": 0.0,
+          "total_time": 2e-05,
           "node_sets": {
-            "ENDOFSPRINGN_U": {
-              "set": "ENDOFSPRINGN",
+            "ENDOFSPRING_U": {
+              "set": "ENDOFSPRING",
               "field": "U",
               "nodes": [
                 2

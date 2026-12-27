@@ -24,10 +24,10 @@
         {
           "increment_number": 1,
           "step_time": 1.0,
-          "total_time": 0.0,
+          "total_time": 1.0,
           "node_sets": {
-            "FIXN_RF": {
-              "set": "FIXN",
+            "FIX_RF": {
+              "set": "FIX",
               "field": "RF",
               "nodes": [
                 97,
