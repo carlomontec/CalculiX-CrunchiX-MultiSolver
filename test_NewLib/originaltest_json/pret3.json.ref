@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "NALLN_U": {
-              "set": "NALLN",
+            "NALL_U": {
+              "set": "NALL",
               "field": "U",
               "nodes": [
                 1,
@@ -645,8 +645,8 @@
                 ]
               ]
             },
-            "NCOUP1N_RF": {
-              "set": "NCOUP1N",
+            "NCOUP1_RF": {
+              "set": "NCOUP1",
               "field": "RF",
               "nodes": [
                 5,
@@ -759,8 +759,8 @@
                 4.5095871481e-14
               ]
             },
-            "NCOUP2N_RF": {
-              "set": "NCOUP2N",
+            "NCOUP2_RF": {
+              "set": "NCOUP2",
               "field": "RF",
               "nodes": [
                 6,

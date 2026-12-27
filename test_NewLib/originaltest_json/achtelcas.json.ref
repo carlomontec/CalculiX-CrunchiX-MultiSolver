@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "SET1N_U": {
-              "set": "SET1N",
+            "SET1_U": {
+              "set": "SET1",
               "field": "U",
               "nodes": [
                 1,
@@ -677,8 +677,8 @@
             }
           },
           "element_sets": {
-            "SET2E_S": {
-              "set": "SET2E",
+            "SET2_S": {
+              "set": "SET2",
               "field": "S",
               "components": [
                 "sxx",

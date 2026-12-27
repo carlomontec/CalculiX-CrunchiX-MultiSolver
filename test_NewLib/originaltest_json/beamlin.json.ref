@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "NALLN_U": {
-              "set": "NALLN",
+            "NALL_U": {
+              "set": "NALL",
               "field": "U",
               "nodes": [
                 1,
@@ -69,8 +69,8 @@
                 ]
               ]
             },
-            "NALLN_RF": {
-              "set": "NALLN",
+            "NALL_RF": {
+              "set": "NALL",
               "field": "RF",
               "nodes": [
                 1,
@@ -119,8 +119,8 @@
             }
           },
           "element_sets": {
-            "ELALLE_S": {
-              "set": "ELALLE",
+            "ELALL_S": {
+              "set": "ELALL",
               "field": "S",
               "components": [
                 "sxx",

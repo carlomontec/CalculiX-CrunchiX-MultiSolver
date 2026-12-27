@@ -109,8 +109,8 @@
           "step_time": 13000.0,
           "total_time": 13000.0,
           "node_sets": {
-            "N100N_U": {
-              "set": "N100N",
+            "N100_U": {
+              "set": "N100",
               "field": "U",
               "nodes": [
                 100

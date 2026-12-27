@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "NS_ALLN_U": {
-              "set": "NS_ALLN",
+            "NS_ALL_U": {
+              "set": "NS_ALL",
               "field": "U",
               "nodes": [
                 10,
@@ -83,8 +83,8 @@
           "step_time": 1.0,
           "total_time": 2.0,
           "node_sets": {
-            "NS_ALLN_U": {
-              "set": "NS_ALLN",
+            "NS_ALL_U": {
+              "set": "NS_ALL",
               "field": "U",
               "nodes": [
                 10,

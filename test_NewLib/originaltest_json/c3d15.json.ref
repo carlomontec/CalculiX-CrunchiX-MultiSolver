@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "GLOBALN_U": {
-              "set": "GLOBALN",
+            "GLOBAL_U": {
+              "set": "GLOBAL",
               "field": "U",
               "nodes": [
                 10,
@@ -801,8 +801,8 @@
                 ]
               ]
             },
-            "GLOBALN_RF": {
-              "set": "GLOBALN",
+            "GLOBAL_RF": {
+              "set": "GLOBAL",
               "field": "RF",
               "nodes": [
                 10,
@@ -1583,8 +1583,8 @@
             }
           },
           "element_sets": {
-            "OUT_CONTE_S": {
-              "set": "OUT_CONTE",
+            "OUT_CONT_S": {
+              "set": "OUT_CONT",
               "field": "S",
               "components": [
                 "sxx",

@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "element_sets": {
-            "E1E_S": {
-              "set": "E1E",
+            "E1_S": {
+              "set": "E1",
               "field": "S",
               "components": [
                 "sxx",
@@ -65,8 +65,8 @@
           "step_time": 1.0,
           "total_time": 2.0,
           "element_sets": {
-            "E1E_S": {
-              "set": "E1E",
+            "E1_S": {
+              "set": "E1",
               "field": "S",
               "components": [
                 "sxx",
@@ -104,8 +104,8 @@
           "step_time": 1.0,
           "total_time": 3.0,
           "element_sets": {
-            "E1E_S": {
-              "set": "E1E",
+            "E1_S": {
+              "set": "E1",
               "field": "S",
               "components": [
                 "sxx",

@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "NALLN_U": {
-              "set": "NALLN",
+            "NALL_U": {
+              "set": "NALL",
               "field": "U",
               "nodes": [
                 1,
@@ -7259,8 +7259,8 @@
             }
           },
           "element_sets": {
-            "EPLATEREDE_S": {
-              "set": "EPLATEREDE",
+            "EPLATERED_S": {
+              "set": "EPLATERED",
               "field": "S",
               "components": [
                 "sxx",
@@ -7625,8 +7625,8 @@
                 }
               ]
             },
-            "EPLATEFULE_S": {
-              "set": "EPLATEFULE",
+            "EPLATEFUL_S": {
+              "set": "EPLATEFUL",
               "field": "S",
               "components": [
                 "sxx",

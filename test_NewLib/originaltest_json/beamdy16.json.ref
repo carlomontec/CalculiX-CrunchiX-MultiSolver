@@ -109,8 +109,8 @@
           "step_time": 5e-05,
           "total_time": 5e-05,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100
@@ -135,8 +135,8 @@
           "step_time": 0.0001,
           "total_time": 0.0001,
           "node_sets": {
-            "N1N_U": {
-              "set": "N1N",
+            "N1_U": {
+              "set": "N1",
               "field": "U",
               "nodes": [
                 100

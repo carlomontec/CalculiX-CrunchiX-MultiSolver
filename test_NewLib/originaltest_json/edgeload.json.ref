@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "MIDBOTN_U": {
-              "set": "MIDBOTN",
+            "MIDBOT_U": {
+              "set": "MIDBOT",
               "field": "U",
               "nodes": [
                 2,
@@ -129,8 +129,8 @@
                 ]
               ]
             },
-            "END_BOTN_U": {
-              "set": "END_BOTN",
+            "END_BOT_U": {
+              "set": "END_BOT",
               "field": "U",
               "nodes": [
                 1,
@@ -240,8 +240,8 @@
             }
           },
           "element_sets": {
-            "PLATEE_S": {
-              "set": "PLATEE",
+            "PLATE_S": {
+              "set": "PLATE",
               "field": "S",
               "components": [
                 "sxx",

@@ -26,8 +26,8 @@
           "step_time": 1.0,
           "total_time": 1.0,
           "node_sets": {
-            "NFIXN_RF": {
-              "set": "NFIXN",
+            "NFIX_RF": {
+              "set": "NFIX",
               "field": "RF",
               "nodes": [
                 1,

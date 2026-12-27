@@ -26,8 +26,8 @@
           "step_time": 8.7390277658e-06,
           "total_time": 8.7390277658e-06,
           "node_sets": {
-            "NWN_U": {
-              "set": "NWN",
+            "NW_U": {
+              "set": "NW",
               "field": "U",
               "nodes": [
                 1
@@ -52,8 +52,8 @@
           "step_time": 1e-05,
           "total_time": 1e-05,
           "node_sets": {
-            "NWN_U": {
-              "set": "NWN",
+            "NW_U": {
+              "set": "NW",
               "field": "U",
               "nodes": [
                 1

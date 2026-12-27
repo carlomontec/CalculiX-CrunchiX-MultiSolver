@@ -6,7 +6,7 @@ A bar of C3D8 elements under tension, bending and shear in two steps. Every
 *NODE PRINT / *EL PRINT set in the JSON file must contain the same nodes and
 elements, in the same order and with the same values, as the .dat file. This
 covers sets defined with GENERATE, which CalculiX stores as (first, last,
--increment), the meaning of the stress components, and the total time.
+-increment), the names of the sets, the meaning of the stress components, and the total time.
 
 Usage: python test_NewLib/test_json_export.py --ccx build/CalculiX
 """
@@ -103,8 +103,7 @@ def main():
         field = {"displacements": "U", "forces": "RF", "total force": "RF", "stresses": "S"}[kind]
         increment = data["steps"][int(round(time)) - 1]["increments"][-1]
         group = increment["element_sets" if field == "S" else "node_sets"]
-        block = next((b for b in group.values() if b["field"] == field and b["set"].startswith(name)
-                      and len(b["set"]) <= len(name) + 1), None)
+        block = group.get(f"{name}_{field}")
         label = f"step {int(round(time))}, set {name}, {kind}"
         if block is None:
             errors.append(f"{label}: missing")

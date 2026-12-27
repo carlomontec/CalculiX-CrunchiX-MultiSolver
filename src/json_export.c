@@ -339,6 +339,13 @@ static ITG expand_set(ITG iset, const ITG *istartset, const ITG *iendset,
   return list ? count : 0;
 }
 
+/* CalculiX appends N to the name of a node set and E to that of an element
+   set; the export uses the name of the input deck. */
+static void strip_set_suffix(char *name, char suffix) {
+  size_t len = strlen(name);
+  if (len > 1 && name[len - 1] == suffix) name[len - 1] = '\0';
+}
+
 void json_export_results(double *v, double *fn, double *stx, double *stn,
                          double *een, double *ener, double *energy,
                          char *prlab, char *prset, ITG nprint,
@@ -399,6 +406,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
         strcmp(setname, "EALL") != 0 && strcmp(setname, "EALLE") != 0) {
       continue;
     }
+    strip_set_suffix(setname, is_nodal ? 'N' : 'E');
 
     /* Check for Nodal Output (U, RF, NT, HGN, etc.) */
     if (strcmp(label, "U") == 0 || strcmp(label, "RF") == 0 ||

@@ -47,8 +47,8 @@
           "step_time": 500000.0,
           "total_time": 500000.0,
           "node_sets": {
-            "NALLN_U": {
-              "set": "NALLN",
+            "NALL_U": {
+              "set": "NALL",
               "field": "U",
               "nodes": [
                 1,
