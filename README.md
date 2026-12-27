@@ -112,7 +112,7 @@ ccx -j tensor_ro_dry
       },
       "element_sets": {
         "EALLE_S": {
-          "field": "S", "components": ["sxx", "syy", "szz", "sxy", "syz", "szx"],
+          "field": "S", "components": ["sxx", "syy", "szz", "sxy", "sxz", "syz"],
           "values": [{ "element": 1, "s": [1550.47, 895.85, 1201.44, 385.31, ...] }]
         }
       }

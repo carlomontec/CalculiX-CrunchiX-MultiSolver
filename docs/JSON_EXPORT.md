@@ -102,7 +102,7 @@ When JSON export is active, CalculiX outputs `<jobname>.json` in the current wor
             "EALL_S": {
               "set": "EALL",
               "field": "S",
-              "components": ["sxx", "syy", "szz", "sxy", "syz", "szx"],
+              "components": ["sxx", "syy", "szz", "sxy", "sxz", "syz"],
               "values": [
                 {
                   "element": 1,

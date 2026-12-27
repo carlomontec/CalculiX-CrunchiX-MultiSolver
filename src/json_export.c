@@ -487,7 +487,7 @@ void json_export_results(double *v, double *fn, double *stx, double *stn,
       buf_printf(&g_steps_buf, "            \"%s_%s\": {\n", setname, label);
       buf_printf(&g_steps_buf, "              \"set\": \"%s\",\n", setname);
       buf_printf(&g_steps_buf, "              \"field\": \"%s\",\n", label);
-      buf_append(&g_steps_buf, "              \"components\": [\"sxx\", \"syy\", \"szz\", \"sxy\", \"syz\", \"szx\"],\n");
+      buf_append(&g_steps_buf, "              \"components\": [\"sxx\", \"syy\", \"szz\", \"sxy\", \"sxz\", \"syz\"],\n");
       buf_append(&g_steps_buf, "              \"values\": [\n");
 
       ITG *elements = NULL;
